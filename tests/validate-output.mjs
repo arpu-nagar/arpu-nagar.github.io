@@ -40,6 +40,7 @@ const required = [
   "assets/og/og-image.jpg",
   "assets/img/prof_pic.jpeg",
   "assets/img/prof_pic.webp",
+  "assets/js/site.js",
   "CNAME",
 ];
 
@@ -103,9 +104,26 @@ for (const needle of [
   "assets/Arpan_Nagar_Resume.pdf",
   "fetchpriority=\"high\"",
   "Portrait of Arpan Nagar",
+  "Architecting global product platforms and applied AI at Tesla.",
+  "Systems &amp; Impact",
+  "Research, Projects &amp; Recognition",
+  "role=\"tablist\"",
+  "SOX-Compliant AI Data Layer",
+  "Splunk Logs",
+  "On-Demand Flame Graphs",
+  "Debezium",
+  "CoWin API polling",
+  "10,000+",
 ]) {
   if (!home.includes(needle)) fail(`homepage missing: ${needle}`);
 }
+if (home.includes('class="wordmark"')) fail("homepage should not include the top-left wordmark");
+if (home.includes("Work measured by what it changed")) fail("homepage still has retired impact heading");
+if (home.includes("Notes kept in a quieter register")) fail("homepage still has retired writing heading");
+if (home.includes("Warm ivory paper")) fail("homepage still has the meta colophon");
+
+const blog = read("blog/index.html");
+if (!blog.includes('class="wordmark"')) fail("writing index missing home wordmark");
 
 const post = read("blog/2024/three-body-problem/index.html");
 if (!post.includes("BlogPosting") && !post.includes("Article")) {

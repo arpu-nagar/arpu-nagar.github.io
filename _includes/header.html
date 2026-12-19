@@ -1,7 +1,9 @@
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="site-header">
+<header class="site-header{% if page.url == '/' %} is-home-header{% endif %}">
   <div class="wrap header-inner">
+    {% unless page.url == '/' %}
     <a class="wordmark" href="{{ '/' | relative_url }}">Arpan Nagar</a>
+    {% endunless %}
     <nav class="site-nav" aria-label="Primary">
       <a href="{{ '/' | relative_url }}#impact">Impact</a>
       <a href="{{ '/' | relative_url }}#work">Work</a>

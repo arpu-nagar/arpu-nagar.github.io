@@ -86,6 +86,68 @@ test("homepage navigation, resume, and portrait", async ({ page, request }) => {
   expect(body.subarray(0, 4).toString()).toBe("%PDF");
 });
 
+test("homepage omits the wordmark and other pages keep it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".wordmark")).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+
+  await page.goto("/blog/");
+  await expect(page.locator(".wordmark")).toBeVisible();
+  await expect(page.locator(".wordmark")).toHaveText("Arpan Nagar");
+
+  await page.goto("/blog/2024/three-body-problem/");
+  await expect(page.locator(".wordmark")).toBeVisible();
+});
+
+test("systems explorer, impact strip, and project filters are interactive", async ({ page }) => {
+  const problems = await collectProblems(page);
+  await page.goto("/");
+
+  await expect(page.getByRole("heading", { level: 2, name: "Systems & Impact" })).toBeVisible();
+  await expect(page.getByText("Architecting global product platforms and applied AI at Tesla.")).toBeVisible();
+
+  await page.getByRole("button", { name: /400\+ hrs\/wk Saved/ }).click();
+  await expect(page.getByRole("tab", { name: "SKU & Pricing" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { name: "SOX-compliant AI data definition layer" })).toBeVisible();
+
+  await page.getByRole("tab", { name: "Agentic Triage" }).click();
+  await expect(page.getByRole("tab", { name: "Agentic Triage" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "Prometheus Metrics" }).click();
+  await expect(page.getByRole("heading", { name: "Prometheus metrics" })).toBeVisible();
+
+  await page.getByRole("tab", { name: "Oracle Modernization" }).click();
+  await page.getByRole("button", { name: "Before" }).click();
+  await expect(page.getByRole("heading", { name: "Before" })).toBeVisible();
+  await expect(page.getByText("The application was a legacy Java servlet app.")).toBeVisible();
+  await page.getByRole("button", { name: "After" }).click();
+  await expect(page.getByText("cutting application load time by more than 75%")).toBeVisible();
+
+  await page.getByRole("tab", { name: "Vaccine Notifier" }).click();
+  await page.getByRole("button", { name: /AWS SES alerts/ }).click();
+  await expect(page.getByRole("heading", { name: "Email delivery" })).toBeVisible();
+
+  await page.getByRole("tab", { name: "SKU & Pricing" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Agentic Triage" })).toHaveAttribute("aria-selected", "true");
+
+  await page.getByRole("button", { name: "AI & ML" }).click();
+  await expect(page.getByRole("heading", { name: "Plasma-field compression" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ENACT" })).toBeHidden();
+  await page.getByRole("button", { name: "Recognition" }).click();
+  await expect(page.getByRole("heading", { name: "Contests" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Progressive Rock Classifier" })).toBeHidden();
+  await page.getByRole("button", { name: "All" }).click();
+  await expect(page.getByRole("heading", { name: "ENACT" })).toBeVisible();
+
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
+  expect(problems.pageErrors).toEqual([]);
+  expect(problems.consoleErrors.filter((text) => !/googletagmanager|google-analytics|gtag|favicon/i.test(text))).toEqual([]);
+});
+
 test("writing images below the fold are lazy", async ({ page }) => {
   await page.goto("/blog/2023/cali-dec-23/");
   const images = page.locator(".article-body img");
