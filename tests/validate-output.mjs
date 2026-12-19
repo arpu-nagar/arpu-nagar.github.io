@@ -40,7 +40,6 @@ const required = [
   "assets/og/og-image.jpg",
   "assets/img/prof_pic.jpeg",
   "assets/img/prof_pic.webp",
-  "assets/js/site.js",
   "CNAME",
 ];
 
@@ -105,17 +104,21 @@ for (const needle of [
   "fetchpriority=\"high\"",
   "Portrait of Arpan Nagar",
   "Architecting global product platforms and applied AI at Tesla.",
-  "Systems &amp; Impact",
-  "Research, Projects &amp; Recognition",
-  "role=\"tablist\"",
-  "SOX-Compliant AI Data Layer",
-  "Splunk Logs",
-  "On-Demand Flame Graphs",
+  "Global Platforms &amp; Applied AI",
+  "Modernization &amp; Real-Time Data",
+  "Research &amp; Public Work",
+  "Technical note +",
+  "SOX-compliant AI data layer",
+  "flame graphs",
   "Debezium",
-  "CoWin API polling",
   "10,000+",
+  "I build and own",
 ]) {
   if (!home.includes(needle)) fail(`homepage missing: ${needle}`);
+}
+if (/<ul[\s>]|<li[\s>]/.test(home)) fail("homepage still contains bullet lists");
+if (home.includes("role=\"tablist\"") || home.includes("impact-strip") || home.includes("work-grid")) {
+  fail("homepage still contains the retired chart or card layout");
 }
 if (home.includes('class="wordmark"')) fail("homepage should not include the top-left wordmark");
 if (home.includes("Work measured by what it changed")) fail("homepage still has retired impact heading");

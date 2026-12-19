@@ -194,6 +194,92 @@ button:focus-visible {
   object-fit: cover;
 }
 
+.chapters {
+  padding: clamp(2.4rem, 6vw, 4.2rem) 0 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15.5rem) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  padding: clamp(2.2rem, 5vw, 3.4rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.chapter:first-child {
+  border-top: 0;
+  padding-top: 0.4rem;
+}
+
+.chapter-index {
+  margin: 0 0 0.7rem;
+  color: var(--brass);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.chapter-margin h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.chapter-place {
+  margin: 0.45rem 0 1.1rem;
+  color: var(--stone);
+  font-size: 0.92rem;
+}
+
+.margin-figure {
+  margin: 0;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--stone);
+  font-size: 0.78rem;
+}
+
+.chapter-prose p {
+  margin: 0 0 1.05rem;
+  max-width: 40rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.tech-note {
+  margin-top: 0.4rem;
+  max-width: 40rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.tech-note summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.85rem 0 0.2rem;
+  color: var(--stone);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tech-note summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-note summary:hover,
+.tech-note[open] summary {
+  color: var(--brass);
+}
+
+.tech-note p {
+  margin: 0.7rem 0 0.2rem;
+  color: var(--stone);
+  font-size: 0.98rem;
+}
+
 .section {
   padding: clamp(3rem, 7vw, 5.5rem) 0;
   border-top: 1px solid var(--hairline);
@@ -716,6 +802,11 @@ button:focus-visible {
     justify-self: start;
     width: min(100%, 20rem);
     order: -1;
+  }
+
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
   }
 
   .work-grid {

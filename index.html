@@ -29,231 +29,62 @@ description: Arpan Nagar is a Software Engineer at Tesla. He owns the SKU config
   </div>
 </section>
 
-<section class="impact-strip wrap" id="impact" aria-label="Executive impact">
-  <button class="stat-block" type="button" data-system="sku" data-node="markets">
-    <span class="stat-value mono">60 Markets · 10 Factories</span>
-    <span class="stat-label">Global SKU platform</span>
-  </button>
-  <button class="stat-block" type="button" data-system="sku" data-node="data-layer">
-    <span class="stat-value mono">400+ hrs/wk Saved</span>
-    <span class="stat-label">SOX-compliant data layer</span>
-  </button>
-  <button class="stat-block" type="button" data-system="sku" data-node="apis">
-    <span class="stat-value mono">1,000 RPS · &lt;100ms p99</span>
-    <span class="stat-label">Go and Node.js APIs</span>
-  </button>
-  <button class="stat-block" type="button" data-system="vaccine" data-node="registrations">
-    <span class="stat-value mono">10,000+ Users</span>
-    <span class="stat-label">getmyvaccine.in</span>
-  </button>
-</section>
-
-<section class="section wrap" id="systems" aria-labelledby="impact-heading">
-  <p class="eyebrow">Selected systems</p>
-  <h2 id="impact-heading">Systems &amp; Impact</h2>
-  <p class="section-intro">Platform work at Tesla, modernization at Oracle, and a public vaccine notifier built for India.</p>
-
-  <div class="systems-explorer" data-systems-explorer>
-    <div class="system-tabs" role="tablist" aria-label="Systems">
-      <button class="system-tab is-active" type="button" role="tab" id="tab-sku" aria-controls="system-sku" aria-selected="true">SKU &amp; Pricing</button>
-      <button class="system-tab" type="button" role="tab" id="tab-triage" aria-controls="system-triage" aria-selected="false">Agentic Triage</button>
-      <button class="system-tab" type="button" role="tab" id="tab-oracle" aria-controls="system-oracle" aria-selected="false">Oracle Modernization</button>
-      <button class="system-tab" type="button" role="tab" id="tab-vaccine" aria-controls="system-vaccine" aria-selected="false">Vaccine Notifier</button>
+<section class="chapters wrap" id="impact" aria-label="Selected work">
+  <article class="chapter">
+    <aside class="chapter-margin">
+      <p class="chapter-index mono">01</p>
+      <h2>Global Platforms &amp; Applied AI</h2>
+      <p class="chapter-place">Tesla</p>
+      <p class="margin-figure mono">60 markets · 10 factories</p>
+      <p class="margin-figure mono">400+ hrs/wk reclaimed</p>
+      <p class="margin-figure mono">1,000 RPS · &lt;100 ms p99</p>
+    </aside>
+    <div class="chapter-prose">
+      <p>I build and own the configuration platform that bridges Tesla’s factories and its global showrooms. It defines Vehicles, Optimus, Robotaxi, and Megapack, and keeps pricing, incentives, fees, and digital products aligned across 60 markets and 10 factories.</p>
+      <p>I designed a SOX-compliant AI data layer that became the source of truth for five organizations and reclaimed more than 400 hours of manual work each week. Go and Node.js services over Kafka and Redis hold 1,000 requests a second under 100 milliseconds, at 99.9% uptime. I also built an internal agentic triage system that correlates Splunk logs, Prometheus metrics, source code, and on-demand flame graphs, so engineers and product managers can find a production root cause in minutes, and I set a mandatory testing standard across unit, end-to-end, and Playwright suites.</p>
+      <details class="tech-note">
+        <summary>Technical note +</summary>
+        <p>The serving path is REST and event-driven Kafka, with Redis caching configuration and pricing reads. Go-to-market launches roll those definitions across all 60 markets with verification steps. The testing standard covers unit tests, end-to-end scripts, and Playwright UI tests for the workflows that cannot fail quietly.</p>
+      </details>
     </div>
+  </article>
 
-    <article class="system-panel is-active" id="system-sku" role="tabpanel" aria-labelledby="tab-sku" data-system-panel="sku">
-      <header class="system-head">
-        <h3>Tesla Global SKU &amp; Pricing Platform</h3>
-        <p class="meta-line"><span>Software Engineer</span> <span class="mono">Aug 2024 – Present</span></p>
-      </header>
-      <p>Arpan built and owns the SKU configuration platform that defines Vehicles, Optimus, Robotaxi, and Megapack across factory manufacturing systems and marketing systems for 60 markets and 10 factories. The platform aligns configuration with pricing, incentives, fees, and digital products.</p>
-      <div class="arch-diagram" role="group" aria-label="SKU platform architecture">
-        <button class="arch-node is-active" type="button" data-node="factories" aria-pressed="true">
-          <span class="arch-kicker">Source</span>
-          <span class="arch-title">10 Factories</span>
-        </button>
-        <span class="arch-join" aria-hidden="true"></span>
-        <button class="arch-node" type="button" data-node="data-layer" aria-pressed="false">
-          <span class="arch-kicker">Definition</span>
-          <span class="arch-title">SOX-Compliant AI Data Layer</span>
-          <span class="arch-meta mono">5 Orgs · 400+ hrs/wk saved</span>
-        </button>
-        <span class="arch-join" aria-hidden="true"></span>
-        <button class="arch-node" type="button" data-node="apis" aria-pressed="false">
-          <span class="arch-kicker">Serving</span>
-          <span class="arch-title">Go/Node.js + Kafka + Redis APIs</span>
-          <span class="arch-meta mono">1,000 RPS · p99 &lt;100ms · 99.9% uptime</span>
-        </button>
-        <span class="arch-join" aria-hidden="true"></span>
-        <button class="arch-node" type="button" data-node="markets" aria-pressed="false">
-          <span class="arch-kicker">Distribution</span>
-          <span class="arch-title">60 Global Markets</span>
-          <span class="arch-meta">Vehicles, Optimus, Robotaxi, Megapack</span>
-        </button>
-      </div>
-      <div class="detail-panel is-active" data-detail="factories">
-        <h4>Factory manufacturing systems</h4>
-        <p>The platform begins with the factory view of a product. Configuration has to stay consistent across 10 factories so manufacturing systems and business systems describe the same vehicle, robot, or energy product.</p>
-        <p>Problem: product definition lived across factory-driven manufacturing systems and business-driven marketing systems. Architecture: one owned SKU configuration platform became the shared definition for Vehicles, Optimus, Robotaxi, and Megapack.</p>
-      </div>
-      <div class="detail-panel" data-detail="data-layer">
-        <h4>SOX-compliant AI data definition layer</h4>
-        <p>Arpan designed a SOX-compliant AI-driven data definition layer for configuration and pricing. It is the source of truth for 5 organizations and reduced manual configuration effort by 400+ hours a week.</p>
-        <p>The layer keeps pricing, incentives, fees, and digital products aligned with the product definition instead of being maintained as separate manual records.</p>
-      </div>
-      <div class="detail-panel" data-detail="apis">
-        <h4>High-availability configuration APIs</h4>
-        <p>Go and Node.js APIs serve configuration and pricing to distributed services over REST and Kafka, with Redis caching. The services run at 1,000 RPS with p99 latency under 100 ms and 99.9% uptime.</p>
-        <p>Arpan also founded a mandatory automated testing standard covering unit tests, end-to-end scripts, and Playwright UI tests for critical workflows, improving release confidence and regression prevention.</p>
-        <p class="stack-tags" aria-label="API stack"><span>Go</span><span>Node.js</span><span>Kafka</span><span>Redis</span><span>Playwright</span></p>
-      </div>
-      <div class="detail-panel" data-detail="markets">
-        <h4>Go-to-market across 60 markets</h4>
-        <p>The same platform powers go-to-market launches for new products and model refreshes. Configuration and pricing roll out across all 60 markets with verification steps, covering Vehicles, Optimus, Robotaxi, and Megapack.</p>
-        <p>Stack across the platform includes Go, Node.js, Kafka, Redis, Playwright, Splunk, and Prometheus.</p>
-      </div>
-    </article>
+  <article class="chapter" id="oracle">
+    <aside class="chapter-margin">
+      <p class="chapter-index mono">02</p>
+      <h2>Modernization &amp; Real-Time Data</h2>
+      <p class="chapter-place">Oracle</p>
+      <p class="margin-figure mono">&gt;75% faster load times</p>
+      <p class="margin-figure mono">10+ batch jobs retired</p>
+      <p class="margin-figure mono">Near-real-time CDC</p>
+    </aside>
+    <div class="chapter-prose">
+      <p>At Oracle I rebuilt a legacy Java servlet construction intelligence platform as a TypeScript and Spring Boot application on Oracle JET, and load times fell by more than 75%. I then replaced more than ten hourly database query jobs with a near-real-time change-data-capture stream on Kafka, Docker, and Debezium, and carried pipeline telemetry into Kibana through a Python multiprocessing logger.</p>
+      <details class="tech-note">
+        <summary>Technical note +</summary>
+        <p>The modernized application is written in TypeScript and Java. The CDC stream reads Oracle Database changes through Debezium, runs in Docker, and publishes over Kafka so downstream systems no longer wait on hourly polling. The logging handler uses Python multiprocessing to ship system logs to Kibana for pipeline errors and risk.</p>
+      </details>
+    </div>
+  </article>
 
-    <article class="system-panel" id="system-triage" role="tabpanel" aria-labelledby="tab-triage" data-system-panel="triage">
-      <header class="system-head">
-        <h3>Agentic AI Production Triage</h3>
-        <p class="meta-line"><span>Tesla</span> <span class="mono">Internal system</span></p>
-      </header>
-      <p>Arpan built an internal agentic AI triage system that correlates Splunk logs, Prometheus metrics, source code, and on-demand flame graphs to diagnose production errors and pinpoint root causes. The system is heavily used by product managers and engineers.</p>
-      <div class="signal-grid" role="group" aria-label="Correlated triage inputs">
-        <button class="signal-node is-active" type="button" data-signal="splunk" aria-pressed="true">Splunk Logs</button>
-        <button class="signal-node" type="button" data-signal="prometheus" aria-pressed="false">Prometheus Metrics</button>
-        <button class="signal-node" type="button" data-signal="code" aria-pressed="false">Source Code</button>
-        <button class="signal-node" type="button" data-signal="flames" aria-pressed="false">On-Demand Flame Graphs</button>
-      </div>
-      <div class="detail-panel is-active" data-signal-detail="splunk">
-        <h4>Splunk logs</h4>
-        <p>The agent starts with production error logs in Splunk, using the failing request, service, and timestamp as the first evidence of what broke.</p>
-      </div>
-      <div class="detail-panel" data-signal-detail="prometheus">
-        <h4>Prometheus metrics</h4>
-        <p>Prometheus metrics are correlated with the same incident window so latency, error rate, and saturation can confirm whether the failure is isolated or systemic.</p>
-      </div>
-      <div class="detail-panel" data-signal-detail="code">
-        <h4>Source code</h4>
-        <p>The system then inspects the relevant source code, connecting the logged failure to the implementation that produced it.</p>
-      </div>
-      <div class="detail-panel" data-signal-detail="flames">
-        <h4>On-demand flame graphs</h4>
-        <p>On-demand flame graphs show where time is spent during the failure, helping engineers and product managers move from symptom to root cause.</p>
-      </div>
-      <p class="stack-tags" aria-label="Triage stack"><span>Splunk</span><span>Prometheus</span><span>AI agents</span></p>
-    </article>
-
-    <article class="system-panel" id="system-oracle" role="tabpanel" aria-labelledby="tab-oracle" data-system-panel="oracle">
-      <header class="system-head">
-        <h3>Enterprise Modernization &amp; CDC Pipeline</h3>
-        <p class="meta-line"><span>Oracle · Associate Software Developer</span> <span class="mono">Jan 2022 – Aug 2023</span></p>
-      </header>
-      <p>At Oracle, Arpan remodeled a legacy Java servlet application and replaced periodic database polling with a near-real-time change-data-capture stream.</p>
-      <div class="toggle-row" role="group" aria-label="Oracle before and after">
-        <button class="toggle-btn" type="button" data-oracle-view="before" aria-pressed="false">Before</button>
-        <button class="toggle-btn is-active" type="button" data-oracle-view="after" aria-pressed="true">After</button>
-      </div>
-      <div class="detail-panel" data-oracle-panel="before">
-        <h4>Before</h4>
-        <p>The application was a legacy Java servlet app. Data movement depended on 10+ hourly database query jobs, so downstream systems waited on scheduled polling rather than seeing changes as they happened.</p>
-        <p class="stack-tags"><span>Java servlet</span><span>Hourly DB jobs</span></p>
-      </div>
-      <div class="detail-panel is-active" data-oracle-panel="after">
-        <h4>After</h4>
-        <p>Arpan remodeled the legacy Java servlet application into Oracle JET and Spring Boot, written in TypeScript and Java, cutting application load time by more than 75%.</p>
-        <p>He designed a logging-based change-data-capture stream for Oracle Database with Kafka, Docker, and Debezium, eliminating 10+ hourly database query jobs with a near real-time system.</p>
-        <p>He also implemented a Python multiprocessing logging handler that sent system logs to Kibana for pipeline error detection and risk mitigation.</p>
-        <p class="stack-tags" aria-label="Oracle stack"><span>TypeScript</span><span>Java</span><span>Spring Boot</span><span>Oracle JET</span><span>Kafka</span><span>Debezium</span><span>Docker</span><span>Kibana</span></p>
-      </div>
-    </article>
-
-    <article class="system-panel" id="system-vaccine" role="tabpanel" aria-labelledby="tab-vaccine" data-system-panel="vaccine">
-      <header class="system-head">
-        <h3>getmyvaccine.in</h3>
-        <p class="meta-line"><span>COVID vaccine appointment notifier</span> <span class="mono">2021</span></p>
-      </header>
-      <p>Arpan built a notifier with React, Redux, TypeScript, Node.js, MongoDB, and AWS SES, EC2, and Nginx. The site reached 10,000+ registrations in India and emailed people when a vaccination slot opened near them.</p>
-      <div class="arch-diagram vaccine-diagram" role="group" aria-label="Vaccine notifier pipeline">
-        <button class="arch-node is-active" type="button" data-vaccine-step="cowin" aria-pressed="true">
-          <span class="arch-kicker">01</span>
-          <span class="arch-title">CoWin API polling</span>
-        </button>
-        <span class="arch-join" aria-hidden="true"></span>
-        <button class="arch-node" type="button" data-vaccine-step="match" aria-pressed="false">
-          <span class="arch-kicker">02</span>
-          <span class="arch-title">CRON · Node.js · MongoDB</span>
-        </button>
-        <span class="arch-join" aria-hidden="true"></span>
-        <button class="arch-node" type="button" data-vaccine-step="alerts" aria-pressed="false">
-          <span class="arch-kicker">03</span>
-          <span class="arch-title">AWS SES alerts</span>
-        </button>
-        <span class="arch-join" aria-hidden="true"></span>
-        <button class="arch-node" type="button" data-vaccine-step="registrations" aria-pressed="false">
-          <span class="arch-kicker">04</span>
-          <span class="arch-title">10,000+ registrations</span>
-        </button>
-      </div>
-      <div class="detail-panel is-active" data-vaccine-detail="cowin">
-        <h4>CoWin API polling</h4>
-        <p>The service polled CoWin APIs for vaccine availability so registered users could be told when a slot opened in their vicinity.</p>
-      </div>
-      <div class="detail-panel" data-vaccine-detail="match">
-        <h4>Matching and storage</h4>
-        <p>CRON jobs, Node.js, and MongoDB matched newly available slots to verified registered users. The frontend used React, Redux, and TypeScript.</p>
-      </div>
-      <div class="detail-panel" data-vaccine-detail="alerts">
-        <h4>Email delivery</h4>
-        <p>AWS Simple Email Service sent the availability alerts. Production ran on AWS EC2 behind Nginx.</p>
-      </div>
-      <div class="detail-panel" data-vaccine-detail="registrations">
-        <h4>Reach across India</h4>
-        <p>The website recorded over 10,000 registrations. <a href="https://www.getmyvaccine.in" rel="noopener noreferrer">getmyvaccine.in</a></p>
-      </div>
-      <p class="stack-tags" aria-label="Vaccine notifier stack"><span>React</span><span>Redux</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span><span>AWS</span></p>
-    </article>
-  </div>
-</section>
-
-<section class="section wrap" id="work" aria-labelledby="work-heading">
-  <p class="eyebrow">Selected work</p>
-  <h2 id="work-heading">Research, Projects &amp; Recognition</h2>
-  <div class="filter-row" role="group" aria-label="Filter research, projects, and recognition">
-    <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-    <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
-    <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">Systems</button>
-    <button class="filter-btn" type="button" data-filter="recognition" aria-pressed="false">Recognition</button>
-  </div>
-  <div class="work-grid">
-    <article class="work-card" data-category="ai">
-      <p class="eyebrow">Research</p>
-      <h3>Plasma-field compression</h3>
-      <p>At the University of Florida, during an MS in Computer Science completed with a <span class="mono">4.0 GPA</span>, researched generated quad meshes in VAEs and DDPMs for compressing plasma-field data while preserving quantities of interest.</p>
-      <p class="meta-line mono">Dec 2023 – May 2025</p>
-    </article>
-    <article class="work-card" data-category="systems">
-      <p class="eyebrow">Project</p>
-      <h3>ENACT</h3>
-      <p>A privacy-first, cross-platform GPS mobile app for the University of Florida’s Anita Zucker Center. It delivers real-time, location-triggered communication strategies to parents in parks, libraries, and grocery stores.</p>
-      <p class="text-link"><a href="https://enact.rc.ufl.edu/" rel="noopener noreferrer">Anita Zucker Center</a></p>
-    </article>
-    <article class="work-card" data-category="ai">
-      <p class="eyebrow">Project</p>
-      <h3>Progressive Rock Classifier</h3>
-      <p>Fine-tuned an Audio Spectrogram Transformer and explored attention and CNN methods in PyTorch and Hugging Face to classify progressive rock.</p>
-      <p class="text-link"><a href="https://www.arpannagar.tech/Progressive-Rock-music-classification/cap6610sp24_project_final_in_absentia.pdf" rel="noopener noreferrer">Project report</a></p>
-    </article>
-    <article class="work-card" data-category="recognition">
-      <p class="eyebrow">Awards</p>
-      <h3>Contests</h3>
-      <ul class="award-list">
-        <li>Oracle Data Cloud Hack, ranked <span class="mono">4/28</span> in the semi-finals, 2022, AI in Construction Engineering.</li>
-        <li>Facebook Hacker Cup, ranked <span class="mono">1327th / 22,000</span> in 2020 and <span class="mono">1899th / 23,000</span> in 2021.</li>
-      </ul>
-    </article>
-  </div>
+  <article class="chapter" id="work">
+    <aside class="chapter-margin">
+      <p class="chapter-index mono">03</p>
+      <h2>Research &amp; Public Work</h2>
+      <p class="chapter-place">University of Florida &amp; beyond</p>
+      <p class="margin-figure mono">10,000+ registrations</p>
+      <p class="margin-figure mono">4.0 MS CS · Florida</p>
+      <p class="margin-figure mono">Top 6% Hacker Cup</p>
+    </aside>
+    <div class="chapter-prose">
+      <p>During India’s COVID wave I built <a href="https://www.getmyvaccine.in" rel="noopener noreferrer">getmyvaccine.in</a> to notify people as vaccine slots opened; more than 10,000 registered. At the University of Florida I finished a Master’s in Computer Science with a 4.0 GPA, researched quad-mesh variational autoencoders and diffusion models for plasma-field compression, and built ENACT, a privacy-first GPS app that gives parents timely prompts through the Anita Zucker Center.</p>
+      <p>I also fine-tuned an Audio Spectrogram Transformer to classify progressive rock, placed 4th of 28 in the Oracle Data Cloud Hack semi-finals, and finished in the top 6 to 8 percent of Facebook Hacker Cup in 2020 and 2021.</p>
+      <details class="tech-note">
+        <summary>Technical note +</summary>
+        <p>The vaccine notifier used React, Redux, TypeScript, Node.js, MongoDB, CoWin APIs, and AWS SES, EC2, and Nginx. ENACT is documented by the <a href="https://enact.rc.ufl.edu/" rel="noopener noreferrer">Anita Zucker Center</a>. The progressive rock work is in the <a href="https://www.arpannagar.tech/Progressive-Rock-music-classification/cap6610sp24_project_final_in_absentia.pdf" rel="noopener noreferrer">project report</a>. Hacker Cup ranks were 1327th of 22,000 in 2020 and 1899th of 23,000 in 2021.</p>
+      </details>
+    </div>
+  </article>
 </section>
 
 <section class="section wrap" id="writing" aria-labelledby="writing-heading">

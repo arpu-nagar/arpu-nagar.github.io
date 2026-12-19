@@ -99,45 +99,23 @@ test("homepage omits the wordmark and other pages keep it", async ({ page }) => 
   await expect(page.locator(".wordmark")).toBeVisible();
 });
 
-test("systems explorer, impact strip, and project filters are interactive", async ({ page }) => {
+test("homepage chapters are editorial prose with technical notes", async ({ page }) => {
   const problems = await collectProblems(page);
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 2, name: "Systems & Impact" })).toBeVisible();
   await expect(page.getByText("Architecting global product platforms and applied AI at Tesla.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Global Platforms & Applied AI" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Modernization & Real-Time Data" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Research & Public Work" })).toBeVisible();
+  await expect(page.locator("main ul, main ol, main li")).toHaveCount(0);
+  await expect(page.locator(".impact-strip, .system-tabs, .work-grid, .stack-tags")).toHaveCount(0);
 
-  await page.getByRole("button", { name: /400\+ hrs\/wk Saved/ }).click();
-  await expect(page.getByRole("tab", { name: "SKU & Pricing" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("heading", { name: "SOX-compliant AI data definition layer" })).toBeVisible();
-
-  await page.getByRole("tab", { name: "Agentic Triage" }).click();
-  await expect(page.getByRole("tab", { name: "Agentic Triage" })).toHaveAttribute("aria-selected", "true");
-  await page.getByRole("button", { name: "Prometheus Metrics" }).click();
-  await expect(page.getByRole("heading", { name: "Prometheus metrics" })).toBeVisible();
-
-  await page.getByRole("tab", { name: "Oracle Modernization" }).click();
-  await page.getByRole("button", { name: "Before" }).click();
-  await expect(page.getByRole("heading", { name: "Before" })).toBeVisible();
-  await expect(page.getByText("The application was a legacy Java servlet app.")).toBeVisible();
-  await page.getByRole("button", { name: "After" }).click();
-  await expect(page.getByText("cutting application load time by more than 75%")).toBeVisible();
-
-  await page.getByRole("tab", { name: "Vaccine Notifier" }).click();
-  await page.getByRole("button", { name: /AWS SES alerts/ }).click();
-  await expect(page.getByRole("heading", { name: "Email delivery" })).toBeVisible();
-
-  await page.getByRole("tab", { name: "SKU & Pricing" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Agentic Triage" })).toHaveAttribute("aria-selected", "true");
-
-  await page.getByRole("button", { name: "AI & ML" }).click();
-  await expect(page.getByRole("heading", { name: "Plasma-field compression" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "ENACT" })).toBeHidden();
-  await page.getByRole("button", { name: "Recognition" }).click();
-  await expect(page.getByRole("heading", { name: "Contests" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Progressive Rock Classifier" })).toBeHidden();
-  await page.getByRole("button", { name: "All" }).click();
-  await expect(page.getByRole("heading", { name: "ENACT" })).toBeVisible();
+  const notes = page.locator("details.tech-note");
+  await expect(notes).toHaveCount(3);
+  await expect(notes.first()).not.toHaveAttribute("open", "");
+  await notes.first().locator("summary").click();
+  await expect(notes.first()).toHaveAttribute("open", "");
+  await expect(page.getByText("The serving path is REST and event-driven Kafka")).toBeVisible();
 
   const overflow = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
