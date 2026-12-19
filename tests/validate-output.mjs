@@ -189,8 +189,14 @@ for (const needle of [
   if (needle === 'data-org="tesla"') continue;
   if (!home.includes(needle)) fail(`homepage missing: ${needle}`);
 }
-if (!home.includes('title="Tesla"') || !home.includes("marks") && !home.includes("org-mark")) {
-  fail("homepage missing Tesla company mark");
+if (!home.includes('alt="Tesla"') || !home.includes("/assets/logos/tesla.svg")) {
+  fail("homepage missing Tesla company logo");
+}
+if (!home.includes("/assets/logos/oracle.svg") || !home.includes("/assets/logos/uf.svg")) {
+  fail("homepage missing Oracle or University of Florida logo");
+}
+if (!home.includes("/assets/logos/tech/go.svg") || !home.includes("/assets/logos/tech/aws.svg")) {
+  fail("homepage missing full-color tech logos");
 }
 if (!home.includes("org-mark") || !home.includes("tech-item")) fail("homepage missing logo marks");
 if (/<ul[\s>]|<li[\s>]/.test(home)) fail("homepage still contains bullet lists");

@@ -1,4 +1,10 @@
 <span class="tech-item">
-  {% include marks/{{ include.name }}.svg %}
+  <img
+    class="tech-logo"
+    src="{{ '/assets/logos/tech/' | append: include.name | append: '.svg' | relative_url }}"
+    alt="{{ include.label }}"
+    width="24"
+    height="24"
+    decoding="async">
   <span>{{ include.label }}</span>
 </span>

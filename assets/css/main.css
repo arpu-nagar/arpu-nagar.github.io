@@ -292,8 +292,10 @@ summary:active,
 
 .org-mark {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
+  max-width: 100%;
   color: #171513;
   transition: color 180ms ease;
 }
@@ -310,24 +312,35 @@ summary:active,
   color: inherit;
 }
 
-.mark-svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex: 0 0 auto;
+.org-logo,
+.tech-logo {
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
 .org-mark-lg {
-  gap: 0.7rem;
+  gap: 0.75rem;
   font-family: var(--serif);
   font-size: 1.22rem;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
 
-.org-mark-lg .mark-svg {
-  width: 2.1rem;
-  height: 2.1rem;
+.org-mark-lg .org-logo {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+}
+
+.org-mark-lg.org-mark-tesla .org-logo,
+.org-mark-lg.org-mark-manipal .org-logo {
+  height: 64px;
 }
 
 .org-mark-lockup {
@@ -338,9 +351,25 @@ summary:active,
   text-transform: uppercase;
 }
 
-.org-mark-lockup .mark-svg {
-  width: 1.85rem;
-  height: 1.85rem;
+.org-mark-lockup .org-logo {
+  height: 36px;
+  width: auto;
+  max-width: min(100%, 14rem);
+}
+
+.org-mark-lockup.org-mark-tesla .org-logo,
+.org-mark-lockup.org-mark-manipal .org-logo {
+  height: 52px;
+}
+
+.logo-lockup .org-mark {
+  max-width: 100%;
+}
+
+.chapter-brand,
+.logo-lockup,
+.org-mark {
+  overflow: visible;
 }
 
 .margin-figure {
@@ -408,6 +437,10 @@ summary:active,
   overflow: hidden;
 }
 
+.tech-note[open] .tech-note-inner {
+  overflow: visible;
+}
+
 .tech-stack {
   display: flex;
   flex-wrap: wrap;
@@ -429,9 +462,9 @@ summary:active,
   color: var(--brass);
 }
 
-.tech-item .mark-svg {
-  width: 1.2rem;
-  height: 1.2rem;
+.tech-item .tech-logo {
+  height: 22px;
+  width: auto;
 }
 
 .section {

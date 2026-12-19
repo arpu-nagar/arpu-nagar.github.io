@@ -1,4 +1,34 @@
-<span class="org-mark{% if include.size %} org-mark-{{ include.size }}{% endif %}" title="{{ include.label | default: include.name }}">
-  {% include marks/{{ include.name }}.svg %}
+{% assign logo_src = include.src %}
+{% assign logo_w = include.width %}
+{% assign logo_h = include.height %}
+{% if include.name == "tesla" %}
+  {% assign logo_src = "/assets/logos/tesla.svg" %}
+  {% assign logo_w = 279 %}
+  {% assign logo_h = 360 %}
+{% elsif include.name == "oracle" %}
+  {% assign logo_src = "/assets/logos/oracle.svg" %}
+  {% assign logo_w = 231 %}
+  {% assign logo_h = 30 %}
+{% elsif include.name == "uf" %}
+  {% assign logo_src = "/assets/logos/uf.svg" %}
+  {% assign logo_w = 264 %}
+  {% assign logo_h = 50 %}
+{% elsif include.name == "standardchartered" %}
+  {% assign logo_src = "/assets/logos/standardchartered.svg" %}
+  {% assign logo_w = 280 %}
+  {% assign logo_h = 110 %}
+{% elsif include.name == "manipal" %}
+  {% assign logo_src = "/assets/logos/manipal.png" %}
+  {% assign logo_w = 209 %}
+  {% assign logo_h = 242 %}
+{% endif %}
+<span class="org-mark org-mark-{{ include.name }}{% if include.size %} org-mark-{{ include.size }}{% endif %}" title="{{ include.label | default: include.name }}">
+  <img
+    class="org-logo"
+    src="{{ logo_src | relative_url }}"
+    alt="{{ include.label | default: include.name }}"
+    width="{{ logo_w }}"
+    height="{{ logo_h }}"
+    decoding="async">
   {% if include.label %}<span class="org-mark-label">{{ include.label }}</span>{% endif %}
 </span>
