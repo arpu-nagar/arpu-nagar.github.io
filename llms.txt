@@ -1,0 +1,62 @@
+# Arpan Nagar
+
+> Software Engineer at Tesla in Fremont, California. Arpan builds the SKU configuration platform that defines Vehicles, Optimus, Robotaxi, and Megapack across factory manufacturing and marketing systems.
+
+This file is a concise, factual overview for language models and other automated readers. Canonical site: https://www.arpannagar.tech/
+
+## Identity
+
+- Name: Arpan Nagar
+- Role: Software Engineer at Tesla
+- Location: Fremont, CA
+- Email: arpannagar@ufl.edu
+- Website: https://www.arpannagar.tech/
+- Resume: https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf
+- GitHub: https://github.com/arpu-nagar
+- LinkedIn: https://www.linkedin.com/in/arpan-nagar-231815152
+
+## Education
+
+- University of Florida, Master of Science in Computer Science, May 2025, GPA 4.0/4.0
+- Manipal Institute of Technology, Bachelor of Technology in Computer Science, July 2022
+
+## Selected impact
+
+### Tesla, Software Engineer, August 2024 – present
+
+- Built and owns the SKU configuration platform that defines Vehicles, Optimus, Robotaxi, and Megapack across factory manufacturing systems and marketing systems for 60 markets and 10 factories.
+- Designed a SOX-compliant AI data definition layer for configuration and pricing, serving as the source of truth for 5 organizations and saving 400+ hours per week.
+- Built high-availability Go and Node.js APIs, REST and event-driven over Kafka with Redis caching, serving configuration and pricing at 1,000 RPS with p99 latency under 100 ms and 99.9% uptime.
+- Built an internal agentic AI triage system that correlates Splunk logs, Prometheus metrics, source code, and on-demand flame graphs to diagnose production errors.
+- Automated go-to-market launches by rolling configuration and pricing across all 60 markets with verification steps.
+- Founded a mandatory automated testing standard covering unit tests, end-to-end scripts, and Playwright UI tests.
+
+### Oracle, Associate Software Developer, January 2022 – August 2023
+
+- Remodeled a legacy Java servlet application into Oracle JET and Spring Boot, written in TypeScript and Java, reducing load time by more than 75%.
+- Implemented a Python multiprocessing logging handler that sent system logs to Kibana.
+- Designed a change-data-capture stream for Oracle Database with Kafka, Docker, and Debezium, replacing 10+ hourly database query jobs with near real-time streaming.
+
+### getmyvaccine.in, 2021
+
+- COVID vaccine appointment notifier built with React, Redux, TypeScript, Node.js, MongoDB, AWS SES, EC2, and Nginx.
+- Reached 10,000+ registrations in India.
+
+## Research, projects, and recognition
+
+- University of Florida research, December 2023 – May 2025: generated quad meshes in VAEs and DDPMs for compression of plasma-field data, emphasizing quantities of interest.
+- ENACT: privacy-first, cross-platform GPS mobile app for the University of Florida’s Anita Zucker Center, delivering real-time location-triggered communication strategies to parents.
+- Progressive Rock Classifier: fine-tuned an Audio Spectrogram Transformer with PyTorch and Hugging Face. Report: https://www.arpannagar.tech/Progressive-Rock-music-classification/cap6610sp24_project_final_in_absentia.pdf
+- Oracle Data Cloud Hack, ranked 4/28 in the semi-finals, 2022, category AI in Construction Engineering.
+- Facebook Hacker Cup, ranked 1327th of 22,000 in 2020 and 1899th of 23,000 in 2021.
+
+## Writing
+
+- The Three Body Problem: https://www.arpannagar.tech/blog/2024/three-body-problem/
+- California Adventures: https://www.arpannagar.tech/blog/2023/cali-dec-23/
+- Writing index: https://www.arpannagar.tech/blog/
+
+## Optional
+
+- Full overview: https://www.arpannagar.tech/llms-full.txt
+- Sitemap: https://www.arpannagar.tech/sitemap.xml

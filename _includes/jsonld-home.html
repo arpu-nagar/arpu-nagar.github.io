@@ -1,0 +1,67 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.arpannagar.tech/#person",
+      "name": "Arpan Nagar",
+      "url": "https://www.arpannagar.tech/",
+      "image": "https://www.arpannagar.tech/assets/img/prof_pic.jpeg",
+      "email": "mailto:arpannagar@ufl.edu",
+      "jobTitle": "Software Engineer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Tesla",
+        "url": "https://www.tesla.com/"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Florida"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Manipal Institute of Technology"
+        }
+      ],
+      "knowsAbout": [
+        "SKU configuration platforms",
+        "Distributed systems",
+        "Go",
+        "Node.js",
+        "Kafka",
+        "Redis",
+        "AI agents",
+        "Machine learning",
+        "Variational autoencoders",
+        "Diffusion models"
+      ],
+      "sameAs": [
+        "https://github.com/arpu-nagar",
+        "https://www.linkedin.com/in/arpan-nagar-231815152",
+        "https://scholar.google.com/citations?user=9J8c9qoAAAAJ",
+        "https://x.com/arpunagar"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.arpannagar.tech/#website",
+      "name": "Arpan Nagar",
+      "url": "https://www.arpannagar.tech/",
+      "description": {{ site.description | strip_html | normalize_whitespace | jsonify }},
+      "publisher": { "@id": "https://www.arpannagar.tech/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.arpannagar.tech/#profile",
+      "url": "https://www.arpannagar.tech/",
+      "name": "Arpan Nagar — Software Engineer at Tesla",
+      "isPartOf": { "@id": "https://www.arpannagar.tech/#website" },
+      "about": { "@id": "https://www.arpannagar.tech/#person" },
+      "mainEntity": { "@id": "https://www.arpannagar.tech/#person" }
+    }
+  ]
+}
+</script>

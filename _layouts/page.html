@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="journal-index wrap">
+  <p class="eyebrow">Writing</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}
+  <p class="lede">{{ page.description }}</p>
+  {% endif %}
+  <div class="journal-list">
+    {{ content }}
+  </div>
+</article>
