@@ -1,0 +1,28 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: page.title | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.date | date_to_xmlschema }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | absolute_url | jsonify }}
+  },
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {% if page.og_image %}{{ page.og_image | absolute_url | jsonify }}{% else %}{{ site.og_image | absolute_url | jsonify }}{% endif %},
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.arpannagar.tech/#person",
+    "name": "Arpan Nagar",
+    "url": "https://www.arpannagar.tech/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Arpan Nagar",
+    "url": "https://www.arpannagar.tech/"
+  },
+  "inLanguage": "en"
+}
+</script>

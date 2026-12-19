@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+{% include head.html %}
+<body class="{% if page.layout == 'post' %}is-article{% elsif page.layout == 'page' %}is-page{% else %}is-home{% endif %}">
+  {% include header.html %}
+  <main id="content">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {% include analytics.html %}
+</body>
+</html>

@@ -1,6 +1,13 @@
 {
+  "name": "arpannagar-tech",
+  "private": true,
+  "scripts": {
+    "build": "bundle exec jekyll build",
+    "test:output": "node tests/validate-output.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run test:output && npm run test:e2e"
+  },
   "devDependencies": {
-    "@shopify/prettier-plugin-liquid": "1.4.0",
-    "prettier": "3.1.1"
+    "@playwright/test": "^1.49.1"
   }
 }
