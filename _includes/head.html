@@ -18,6 +18,11 @@
   <meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
   <meta name="author" content="{{ site.author.name }}">
   <link rel="canonical" href="{{ canonical_url }}">
+  {% if page.url == '/' %}
+  <link rel="alternate" type="text/markdown" href="{{ '/index.md' | absolute_url }}" title="Markdown mirror">
+  {% elsif page.url == '/about/' %}
+  <link rel="alternate" type="text/markdown" href="{{ '/about.md' | absolute_url }}" title="Markdown mirror">
+  {% endif %}
 
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="{{ site.title }}">
@@ -33,7 +38,6 @@
   <meta name="twitter:title" content="{{ document_title | escape }}">
   <meta name="twitter:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
   <meta name="twitter:image" content="{{ social_image }}">
-  <meta name="twitter:creator" content="@arpunagar">
 
   {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}">

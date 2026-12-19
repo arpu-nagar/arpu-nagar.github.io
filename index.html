@@ -29,65 +29,108 @@ description: Arpan Nagar is a Software Engineer at Tesla. He owns the SKU config
   </div>
 </section>
 
-<section class="chapters wrap" id="impact" aria-label="Selected work">
-  <article class="chapter">
+<section class="chapters wrap" id="work" aria-label="Selected work">
+  <article class="chapter reveal">
     <aside class="chapter-margin">
       <p class="chapter-index mono">01</p>
       <h2>Global Platforms &amp; Applied AI</h2>
-      <p class="chapter-place">Tesla</p>
+      <p class="chapter-place">{% include mark.html name="tesla" label="Tesla" %}</p>
+      <p class="margin-figure mono">Intern · Aug 2024 – Jan 2025</p>
+      <p class="margin-figure mono">Engineer · Jun 2025 – Present</p>
       <p class="margin-figure mono">60 markets · 10 factories</p>
       <p class="margin-figure mono">400+ hrs/wk reclaimed</p>
       <p class="margin-figure mono">1,000 RPS · &lt;100 ms p99</p>
     </aside>
     <div class="chapter-prose">
-      <p>I build and own the configuration platform that bridges Tesla’s factories and its global showrooms. It defines Vehicles, Optimus, Robotaxi, and Megapack, and keeps pricing, incentives, fees, and digital products aligned across 60 markets and 10 factories.</p>
+      <p>I interned at Tesla from August 2024 to January 2025, then joined as a Software Engineer in June 2025. I build and own the configuration platform that bridges Tesla’s factories and its global showrooms. It defines Vehicles, Optimus, Robotaxi, and Megapack, and keeps pricing, incentives, fees, and digital products aligned across 60 markets and 10 factories.</p>
       <p>I designed a SOX-compliant AI data layer that became the source of truth for five organizations and reclaimed more than 400 hours of manual work each week. Go and Node.js services over Kafka and Redis hold 1,000 requests a second under 100 milliseconds, at 99.9% uptime. I also built an internal agentic triage system that correlates Splunk logs, Prometheus metrics, source code, and on-demand flame graphs, so engineers and product managers can find a production root cause in minutes, and I set a mandatory testing standard across unit, end-to-end, and Playwright suites.</p>
       <details class="tech-note">
         <summary>Technical note +</summary>
-        <p>The serving path is REST and event-driven Kafka, with Redis caching configuration and pricing reads. Go-to-market launches roll those definitions across all 60 markets with verification steps. The testing standard covers unit tests, end-to-end scripts, and Playwright UI tests for the workflows that cannot fail quietly.</p>
+        <div class="tech-note-body">
+          <div class="tech-note-inner">
+            <p>The serving path is REST and event-driven Kafka, with Redis caching configuration and pricing reads. Go-to-market launches roll those definitions across all 60 markets with verification steps. The testing standard covers unit tests, end-to-end scripts, and Playwright UI tests for the workflows that cannot fail quietly.</p>
+            <p class="tech-stack" aria-label="Tesla technical stack">
+              {% include tech.html name="go" label="Go" %}
+              {% include tech.html name="nodejs" label="Node.js" %}
+              {% include tech.html name="typescript" label="TypeScript" %}
+              {% include tech.html name="kafka" label="Kafka" %}
+              {% include tech.html name="redis" label="Redis" %}
+              {% include tech.html name="postgresql" label="PostgreSQL" %}
+              {% include tech.html name="docker" label="Docker" %}
+              {% include tech.html name="kubernetes" label="Kubernetes" %}
+              {% include tech.html name="aws" label="AWS" %}
+            </p>
+          </div>
+        </div>
       </details>
     </div>
   </article>
 
-  <article class="chapter" id="oracle">
+  <article class="chapter reveal" id="oracle">
     <aside class="chapter-margin">
       <p class="chapter-index mono">02</p>
       <h2>Modernization &amp; Real-Time Data</h2>
-      <p class="chapter-place">Oracle</p>
+      <p class="chapter-place">{% include mark.html name="oracle" label="Oracle" %}</p>
+      <p class="margin-figure mono">Intern · Jan 2022 – Jul 2022</p>
+      <p class="margin-figure mono">Associate · Aug 2022 – Jul 2023</p>
       <p class="margin-figure mono">&gt;75% faster load times</p>
       <p class="margin-figure mono">10+ batch jobs retired</p>
       <p class="margin-figure mono">Near-real-time CDC</p>
     </aside>
     <div class="chapter-prose">
-      <p>At Oracle I rebuilt a legacy Java servlet construction intelligence platform as a TypeScript and Spring Boot application on Oracle JET, and load times fell by more than 75%. I then replaced more than ten hourly database query jobs with a near-real-time change-data-capture stream on Kafka, Docker, and Debezium, and carried pipeline telemetry into Kibana through a Python multiprocessing logger.</p>
+      <p>At Oracle India I was a Software Developer Intern from January 2022 to July 2022, then an Associate Software Developer from August 2022 to July 2023. I rebuilt a legacy Java servlet construction intelligence platform as a TypeScript and Spring Boot application on Oracle JET, and load times fell by more than 75%. I then replaced more than ten hourly database query jobs with a near-real-time change-data-capture stream on Kafka, Docker, and Debezium, and carried pipeline telemetry into Kibana through a Python multiprocessing logger.</p>
       <details class="tech-note">
         <summary>Technical note +</summary>
-        <p>The modernized application is written in TypeScript and Java. The CDC stream reads Oracle Database changes through Debezium, runs in Docker, and publishes over Kafka so downstream systems no longer wait on hourly polling. The logging handler uses Python multiprocessing to ship system logs to Kibana for pipeline errors and risk.</p>
+        <div class="tech-note-body">
+          <div class="tech-note-inner">
+            <p>The modernized application is written in TypeScript and Java. The CDC stream reads Oracle Database changes through Debezium, runs in Docker, and publishes over Kafka so downstream systems no longer wait on hourly polling. The logging handler uses Python multiprocessing to ship system logs to Kibana for pipeline errors and risk.</p>
+            <p class="tech-stack" aria-label="Oracle technical stack">
+              {% include tech.html name="typescript" label="TypeScript" %}
+              {% include tech.html name="python" label="Python" %}
+              {% include tech.html name="kafka" label="Kafka" %}
+              {% include tech.html name="docker" label="Docker" %}
+            </p>
+          </div>
+        </div>
       </details>
     </div>
   </article>
 
-  <article class="chapter" id="work">
+  <article class="chapter reveal" id="research">
     <aside class="chapter-margin">
       <p class="chapter-index mono">03</p>
       <h2>Research &amp; Public Work</h2>
-      <p class="chapter-place">University of Florida &amp; beyond</p>
-      <p class="margin-figure mono">10,000+ registrations</p>
-      <p class="margin-figure mono">4.0 MS CS · Florida</p>
-      <p class="margin-figure mono">Top 6% Hacker Cup</p>
+      <p class="chapter-place">{% include mark.html name="uf" label="University of Florida" %}</p>
+      <p class="chapter-place chapter-place-secondary">{% include mark.html name="manipal" label="Manipal Institute of Technology" %}</p>
+      <p class="margin-figure mono">Vaccine notifier · May 2021</p>
+      <p class="margin-figure mono">MS CS · May 2025</p>
+      <p class="margin-figure mono">BTech CS · 2022</p>
+      <p class="margin-figure mono">Preprint · arXiv 2025</p>
     </aside>
     <div class="chapter-prose">
-      <p>During India’s COVID wave I built <a href="https://www.getmyvaccine.in" rel="noopener noreferrer">getmyvaccine.in</a> to notify people as vaccine slots opened; more than 10,000 registered. At the University of Florida I finished a Master’s in Computer Science with a 4.0 GPA, researched quad-mesh variational autoencoders and diffusion models for plasma-field compression, and built ENACT, a privacy-first GPS app that gives parents timely prompts through the Anita Zucker Center.</p>
-      <p>I also fine-tuned an Audio Spectrogram Transformer to classify progressive rock, placed 4th of 28 in the Oracle Data Cloud Hack semi-finals, and finished in the top 6 to 8 percent of Facebook Hacker Cup in 2020 and 2021.</p>
+      <p>In May 2021 I built and launched a vaccine notifier on India’s CoWIN APIs, so people could hear when appointment slots opened. I finished a BTech in Computer Science at Manipal Institute of Technology in 2022. At the University of Florida I completed an MS in Computer Science in May 2025, researched quad-mesh variational autoencoders and diffusion models for plasma-field compression with UF and ORNL, and built Talk Around Town for the Anita Zucker Center: a privacy-first GPS app that gives parents timely prompts. The <a href="https://github.com/arpu-nagar/talk-around-town-native" rel="noopener noreferrer">native app</a> and <a href="https://github.com/arpu-nagar/talk-around-town-backend" rel="noopener noreferrer">backend</a> are public.</p>
+      <p>I am first author of a preprint, <a href="https://arxiv.org/abs/2504.10821" rel="noopener noreferrer">Progressive Rock Music Classification</a> (arXiv:2504.10821, April 2025), which fine-tunes an Audio Spectrogram Transformer and reports 85.87% song-level accuracy. I am also first author of a manuscript, <a href="https://philarchive.org/rec/NAGAIA-4" rel="noopener noreferrer">Artificial Intelligence and the Nature of Consciousness</a> (PhilArchive NAGAIA-4, June 2025), which has 1,739 downloads. I placed 4th of 28 in the Oracle Data Cloud Hack semi-finals, and finished in the top 6 to 8 percent of Facebook Hacker Cup in 2020 and 2021.</p>
       <details class="tech-note">
         <summary>Technical note +</summary>
-        <p>The vaccine notifier used React, Redux, TypeScript, Node.js, MongoDB, CoWin APIs, and AWS SES, EC2, and Nginx. ENACT is documented by the <a href="https://enact.rc.ufl.edu/" rel="noopener noreferrer">Anita Zucker Center</a>. The progressive rock work is in the <a href="https://www.arpannagar.tech/Progressive-Rock-music-classification/cap6610sp24_project_final_in_absentia.pdf" rel="noopener noreferrer">project report</a>. Hacker Cup ranks were 1327th of 22,000 in 2020 and 1899th of 23,000 in 2021.</p>
+        <div class="tech-note-body">
+          <div class="tech-note-inner">
+            <p>The vaccine notifier used React, Redux, TypeScript, Node.js, MongoDB, CoWIN APIs, and AWS SES, EC2, and Nginx. Talk Around Town is a React Native client with a Node.js backend. The progressive rock work fine-tuned an Audio Spectrogram Transformer in PyTorch. Hacker Cup ranks were 1327th of 22,000 in 2020 and 1899th of 23,000 in 2021.</p>
+            <p class="tech-stack" aria-label="Research technical stack">
+              {% include tech.html name="python" label="Python" %}
+              {% include tech.html name="pytorch" label="PyTorch" %}
+              {% include tech.html name="reactnative" label="React Native" %}
+              {% include tech.html name="nodejs" label="Node.js" %}
+              {% include tech.html name="typescript" label="TypeScript" %}
+              {% include tech.html name="aws" label="AWS" %}
+            </p>
+          </div>
+        </div>
       </details>
     </div>
   </article>
 </section>
 
-<section class="section wrap" id="writing" aria-labelledby="writing-heading">
+<section class="section wrap reveal" id="writing" aria-labelledby="writing-heading">
   <p class="eyebrow">Essays</p>
   <h2 id="writing-heading">Writing</h2>
   <div class="writing-list">

@@ -1,0 +1,4 @@
+<span class="org-mark" title="{{ include.label | default: include.name }}">
+  {% include marks/{{ include.name }}.svg %}
+  {% if include.label %}<span class="org-mark-label">{{ include.label }}</span>{% endif %}
+</span>

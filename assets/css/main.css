@@ -91,6 +91,15 @@ button:focus-visible {
   padding: 1.35rem 0;
 }
 
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.85rem 1.25rem;
+  margin-left: auto;
+}
+
 .wordmark {
   font-family: var(--serif);
   font-size: 1.45rem;
@@ -110,13 +119,39 @@ button:focus-visible {
 .hero-links a,
 .footer-links a,
 .text-link a,
-.article-back a {
+.article-back a,
+.sound-toggle,
+.copy-btn {
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
+}
+
+.sound-toggle,
+.copy-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sound-toggle:hover,
+.copy-btn:hover,
+.copy-btn.is-copied {
+  color: var(--brass);
+}
+
+a:active,
+button:active,
+summary:active,
+.sound-toggle:active,
+.copy-btn:active {
+  transform: translateY(1px);
 }
 
 .site-nav a:hover,
@@ -228,9 +263,41 @@ button:focus-visible {
 }
 
 .chapter-place {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0.45rem 0 1.1rem;
   color: var(--stone);
   font-size: 0.92rem;
+}
+
+.chapter-place-secondary {
+  margin-top: -0.7rem;
+}
+
+.org-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #3a342e;
+  transition: color 180ms ease;
+}
+
+.org-mark:hover,
+.chapter-place:hover .org-mark,
+.timeline-item:hover .org-mark {
+  color: var(--brass);
+}
+
+.org-mark-label {
+  color: inherit;
+}
+
+.mark-svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+  display: block;
 }
 
 .margin-figure {
@@ -278,6 +345,50 @@ button:focus-visible {
   margin: 0.7rem 0 0.2rem;
   color: var(--stone);
   font-size: 0.98rem;
+}
+
+.tech-note-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms ease;
+}
+
+.tech-note[open] .tech-note-body {
+  grid-template-rows: 1fr;
+}
+
+.tech-note.is-collapsing .tech-note-body {
+  grid-template-rows: 0fr;
+}
+
+.tech-note-inner {
+  overflow: hidden;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.05rem;
+  margin: 0.95rem 0 0.35rem;
+}
+
+.tech-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #3a342e;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  transition: color 180ms ease;
+}
+
+.tech-item:hover {
+  color: var(--brass);
+}
+
+.tech-item .mark-svg {
+  width: 0.92rem;
+  height: 0.92rem;
 }
 
 .section {
@@ -462,6 +573,77 @@ button:focus-visible {
 
 .is-home-header .header-inner {
   justify-content: flex-end;
+}
+
+.about-page {
+  padding: clamp(2.4rem, 5vw, 3.6rem) 0 3rem;
+}
+
+.about-page h1,
+.about-block h2,
+.timeline-item h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.about-page h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1.02;
+}
+
+.about-prose p,
+.timeline-item p,
+.bio-text {
+  max-width: 40rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.about-block {
+  margin-top: 2.8rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.about-block h2 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.timeline-item {
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.timeline-item h3 {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+}
+
+.timeline-item .margin-figure {
+  border-top: 0;
+  padding: 0.35rem 0 0.55rem;
+}
+
+.bio-block {
+  margin-top: 1.6rem;
+}
+
+.bio-block .copy-btn {
+  margin-top: 0.35rem;
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(0.7rem);
+  transition: opacity 520ms ease, transform 520ms ease;
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .impact-strip {
@@ -824,6 +1006,16 @@ button:focus-visible {
     align-items: center;
   }
 
+  .header-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .is-home-header .header-tools {
+    width: auto;
+    justify-content: flex-end;
+  }
+
   .site-nav {
     justify-content: flex-start;
   }
@@ -861,5 +1053,16 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html.js .reveal,
+  html.js .reveal.is-visible,
+  .tech-note-body,
+  a,
+  button,
+  summary {
+    transition: none;
+    transform: none;
+    opacity: 1;
   }
 }
