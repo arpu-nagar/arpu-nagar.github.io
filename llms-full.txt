@@ -1,0 +1,79 @@
+# Arpan Nagar — full overview
+
+> Software Engineer at Tesla. This document expands the summary in https://www.arpannagar.tech/llms.txt with the same facts, written for retrieval and citation.
+
+Canonical homepage: https://www.arpannagar.tech/
+
+## Who he is
+
+Arpan Nagar is a Software Engineer at Tesla. He holds an MS in Computer Science from the University of Florida (GPA 4.0/4.0, May 2025) and a BTech in Computer Science from Manipal Institute of Technology (July 2022). He lives in Fremont, California.
+
+Public contact: arpannagar@ufl.edu, https://github.com/arpu-nagar, and https://www.linkedin.com/in/arpan-nagar-231815152. Resume PDF: https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf
+
+## Tesla
+
+Dates: August 2024 – present. Title: Software Engineer.
+
+Arpan built and owns the SKU configuration platform that defines products — Vehicles, Optimus, Robotaxi, and Megapack — across factory-driven manufacturing systems and business-driven marketing systems. Those systems align with pricing, incentives, fees, and digital products for 60 markets and 10 factories.
+
+He designed a SOX-compliant AI-driven data definition layer for configuration and pricing. It is the source of truth for 5 organizations and reduced manual configuration effort by 400+ hours a week.
+
+He built high-availability, low-latency Go and Node.js APIs, including REST and event-driven Kafka services with Redis caching. They serve configuration and pricing data to distributed services at 1,000 RPS with p99 latency under 100 ms and 99.9% uptime.
+
+He built an internal agentic AI triage system that correlates Splunk logs, Prometheus metrics, source code, and on-demand flame graphs to diagnose production errors and pinpoint root causes. The system is heavily used by product managers and engineers.
+
+He powered go-to-market launches for new products and model refreshes by automating configuration and pricing rollouts across all 60 markets, with verification steps.
+
+He founded a mandatory automated testing standard covering unit tests, end-to-end test scripts, and Playwright UI tests, validating critical user workflows and improving release confidence.
+
+## Oracle
+
+Dates: January 2022 – August 2023. Title: Associate Software Developer. Location: Bangalore, India.
+
+He remodeled a legacy Java servlet application into a web-optimized Oracle JET and Spring Boot application written in TypeScript and Java, reducing application load time by over 75%.
+
+He implemented a Python multiprocessing logging handler to send system logs to Kibana for pipeline error detection and risk mitigation.
+
+He designed a logging-based change-data-capture stream for Oracle Database with Kafka, Docker, and Debezium, eliminating 10+ hourly database query jobs with a near real-time system.
+
+## getmyvaccine.in
+
+Vaccine Notifier, also known as getmyvaccine.in, used React, Redux, TypeScript, Node.js, MongoDB, and AWS. Cron jobs, CoWin APIs, and AWS SES notified users of vaccine availability in India. Production used AWS EC2 and Nginx. The website recorded over 10,000 registrations.
+
+## Research and projects
+
+University of Florida research, December 2023 – May 2025: applications of generated quad meshes in Variational Autoencoders and Diffusion Models (DDPM) for efficient compression of plasma-field data, emphasizing critical quantities of interest.
+
+ENACT: a privacy-first, cross-platform mobile app for the University of Florida’s Anita Zucker Center, delivering real-time, GPS-triggered communication strategies to parents across locations such as parks, libraries, and grocery stores.
+
+Progressive Rock Classifier: fine-tuned an Audio Spectrogram Transformer and worked on attention and CNN methods to classify progressive rock music. Stack: PyTorch, CUDA, signal processing, Hugging Face.
+
+## Awards
+
+- Oracle Data Cloud Hack, ranked 4/28, semi-finals 2022, category AI in Construction Engineering.
+- Facebook Hacker Cup, ranked 1327th of 22,000 in 2020.
+- Facebook Hacker Cup, ranked 1899th of 23,000 in 2021.
+
+## Skills
+
+Languages: TypeScript, Go, Python, C++, SQL.
+
+AI/ML: LLM integration, AI agents, MCP, prompt engineering, PyTorch, Hugging Face, diffusion models, VAEs.
+
+Backend and data: Node.js, Express, GraphQL, React, Django, Kafka, Redis, MySQL, MongoDB, Debezium, Spark, Airflow.
+
+Infrastructure and observability: AWS, GCP, Docker, Kubernetes, Nginx, CI/CD, Playwright, Splunk, Prometheus, Sentry, Kibana.
+
+## Writing
+
+- The Three Body Problem, April 1, 2024: https://www.arpannagar.tech/blog/2024/three-body-problem/
+- California Adventures, December 20, 2023: https://www.arpannagar.tech/blog/2023/cali-dec-23/
+- Index: https://www.arpannagar.tech/blog/
+
+## Canonical links
+
+- Home: https://www.arpannagar.tech/
+- Resume: https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf
+- llms.txt: https://www.arpannagar.tech/llms.txt
+- Sitemap: https://www.arpannagar.tech/sitemap.xml
+- Robots: https://www.arpannagar.tech/robots.txt
