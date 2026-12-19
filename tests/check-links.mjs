@@ -67,7 +67,8 @@ const external = [...urls].filter((url) => {
     !url.includes("fonts.gstatic.com") &&
     !url.includes("googletagmanager.com") &&
     !url.includes("schema.org") &&
-    !url.includes("sitemaps.org")
+    !url.includes("sitemaps.org") &&
+    !url.includes("w3.org")
   );
 });
 

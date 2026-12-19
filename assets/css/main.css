@@ -262,7 +262,8 @@ summary:active,
   line-height: 1.12;
 }
 
-.chapter-place {
+.chapter-place,
+.chapter-brand {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -271,21 +272,37 @@ summary:active,
   font-size: 0.92rem;
 }
 
+.chapter-brand {
+  margin: 0 0 0.85rem;
+}
+
+.chapter-brand-secondary,
 .chapter-place-secondary {
-  margin-top: -0.7rem;
+  margin-top: -0.35rem;
+}
+
+.logo-lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.7rem;
+  padding: 1.15rem 0 1.35rem;
+  border-top: 1px solid var(--hairline);
 }
 
 .org-mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: #3a342e;
+  gap: 0.55rem;
+  color: #171513;
   transition: color 180ms ease;
 }
 
 .org-mark:hover,
 .chapter-place:hover .org-mark,
-.timeline-item:hover .org-mark {
+.chapter-brand:hover .org-mark,
+.timeline-item:hover .org-mark,
+.logo-lockup .org-mark:hover {
   color: var(--brass);
 }
 
@@ -298,6 +315,32 @@ summary:active,
   height: 1.05rem;
   flex: 0 0 auto;
   display: block;
+}
+
+.org-mark-lg {
+  gap: 0.7rem;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.org-mark-lg .mark-svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.org-mark-lockup {
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.org-mark-lockup .mark-svg {
+  width: 1.85rem;
+  height: 1.85rem;
 }
 
 .margin-figure {
@@ -375,9 +418,9 @@ summary:active,
 .tech-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  color: #3a342e;
-  font-size: 0.76rem;
+  gap: 0.45rem;
+  color: #171513;
+  font-size: 0.82rem;
   letter-spacing: 0.04em;
   transition: color 180ms ease;
 }
@@ -387,8 +430,8 @@ summary:active,
 }
 
 .tech-item .mark-svg {
-  width: 0.92rem;
-  height: 0.92rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .section {

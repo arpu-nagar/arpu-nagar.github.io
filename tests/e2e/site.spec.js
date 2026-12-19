@@ -124,11 +124,18 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
   await expect(page.locator("main ul, main ol, main li")).toHaveCount(0);
   await expect(page.locator(".impact-strip, .system-tabs, .work-grid, .stack-tags")).toHaveCount(0);
 
+  await expect(page.locator(".logo-lockup .org-mark")).toHaveCount(5);
   await expect(page.locator(".chapter .org-mark")).toHaveCount(4);
-  await expect(page.locator('.org-mark[title="Tesla"] svg')).toHaveCount(1);
-  await expect(page.locator('.org-mark[title="Oracle"] svg')).toHaveCount(1);
-  await expect(page.locator('.org-mark[title="University of Florida"] svg')).toHaveCount(1);
-  await expect(page.locator('.org-mark[title="Manipal Institute of Technology"] svg')).toHaveCount(1);
+  await expect(page.locator('.chapter .org-mark[title="Tesla"] svg')).toHaveCount(1);
+  await expect(page.locator('.chapter .org-mark[title="Oracle"] svg')).toHaveCount(1);
+  await expect(page.locator('.chapter .org-mark[title="University of Florida"] svg')).toHaveCount(1);
+  await expect(page.locator('.chapter .org-mark[title="Manipal Institute of Technology"] svg')).toHaveCount(1);
+  await expect(page.locator('.logo-lockup .org-mark[title="Standard Chartered"] svg')).toHaveCount(1);
+
+  const chapterLogo = page.locator(".chapter .org-mark-lg .mark-svg").first();
+  const chapterLogoBox = await chapterLogo.boundingBox();
+  expect(chapterLogoBox.height).toBeGreaterThanOrEqual(28);
+  expect(chapterLogoBox.width).toBeGreaterThanOrEqual(28);
 
   const notes = page.locator("details.tech-note");
   await expect(notes).toHaveCount(3);
@@ -139,6 +146,8 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
   await expect(notes.first().locator(".tech-item")).toHaveCount(9);
   await expect(notes.first().getByText("Go", { exact: true })).toBeVisible();
   await expect(notes.first().locator(".tech-item svg")).toHaveCount(9);
+  const techLogoBox = await notes.first().locator(".tech-item .mark-svg").first().boundingBox();
+  expect(techLogoBox.height).toBeGreaterThanOrEqual(18);
 
   await notes.nth(1).locator("summary").click();
   await expect(notes.nth(1).getByText("Python", { exact: true })).toBeVisible();
@@ -209,6 +218,8 @@ test("about page bios copy with confirmation", async ({ page, context }) => {
   await page.goto("/about/");
   await expect(page.locator('.org-mark[title="Standard Chartered"] svg')).toHaveCount(1);
   await expect(page.locator('.org-mark[title="Tesla"] svg')).toHaveCount(2);
+  const aboutLogoBox = await page.locator(".timeline .org-mark-lg .mark-svg").first().boundingBox();
+  expect(aboutLogoBox.height).toBeGreaterThanOrEqual(28);
   await page.getByRole("button", { name: "Copy short bio" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   const shortClip = await page.evaluate(() => navigator.clipboard.readText());
