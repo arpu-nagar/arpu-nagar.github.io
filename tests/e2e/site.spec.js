@@ -63,10 +63,12 @@ for (const entry of pages) {
 test("homepage navigation, resume, and portrait", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Arpan Nagar" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Resume PDF" }).first()).toHaveAttribute("href", "/assets/Arpan_Nagar_Resume.pdf");
-  await expect(page.getByRole("link", { name: "GitHub" }).first()).toHaveAttribute("href", "https://github.com/arpu-nagar");
-  await expect(page.getByRole("link", { name: "LinkedIn" }).first()).toHaveAttribute("href", "https://www.linkedin.com/in/arpan-nagar-231815152");
-  await expect(page.getByRole("link", { name: "Email" }).first()).toHaveAttribute("href", "mailto:arpu.nagar@gmail.com");
+  await expect(page.locator(".hero-links").getByRole("link", { name: "Resume" })).toHaveAttribute("href", "/assets/Arpan_Nagar_Resume.pdf");
+  await expect(page.locator(".hero-links").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/arpu-nagar");
+  await expect(page.locator(".hero-links").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/arpan-nagar-231815152");
+  await expect(page.locator(".hero-links").getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:arpu.nagar@gmail.com");
+  await expect(page.locator(".hero .eyebrow")).toHaveCount(0);
+  await expect(page.locator(".logo-lockup")).toHaveCount(0);
 
   const portrait = page.locator(".hero-portrait img");
   await expect(portrait).toHaveAttribute("fetchpriority", "high");
@@ -124,13 +126,18 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
   await expect(page.locator("main ul, main ol, main li")).toHaveCount(0);
   await expect(page.locator(".impact-strip, .system-tabs, .work-grid, .stack-tags")).toHaveCount(0);
 
-  await expect(page.locator(".logo-lockup .org-mark")).toHaveCount(5);
+  await expect(page.locator(".logo-lockup")).toHaveCount(0);
   await expect(page.locator(".chapter .org-mark")).toHaveCount(4);
   await expect(page.locator('.chapter .org-mark[title="Tesla"] img')).toHaveCount(1);
   await expect(page.locator('.chapter .org-mark[title="Oracle"] img')).toHaveCount(1);
   await expect(page.locator('.chapter .org-mark[title="University of Florida"] img')).toHaveCount(1);
   await expect(page.locator('.chapter .org-mark[title="Manipal Institute of Technology"] img')).toHaveCount(1);
-  await expect(page.locator('.logo-lockup .org-mark[title="Standard Chartered"] img')).toHaveCount(1);
+  await expect(page.locator('.chapter .org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.chapter .org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.chapter .org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.chapter .org-mark[title="Manipal Institute of Technology"] .org-mark-label')).toHaveCount(1);
+  await expect(page.getByText("I interned at Tesla from August 2024")).toHaveCount(0);
+  await expect(page.getByText("I build and own the SKU configuration platform")).toBeVisible();
 
   const notes = page.locator("details.tech-note");
   await expect(notes).toHaveCount(3);
@@ -152,9 +159,12 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
     expect(loaded, `logo ${i} should load uncropped`).toBeTruthy();
   }
 
-  const chapterLogo = page.locator(".chapter .org-mark-lg .org-logo").first();
-  const chapterLogoBox = await chapterLogo.boundingBox();
-  expect(chapterLogoBox.height).toBeGreaterThanOrEqual(32);
+  const teslaLogoBox = await page.locator('.chapter .org-mark-tesla .org-logo').boundingBox();
+  expect(teslaLogoBox.height).toBeGreaterThanOrEqual(48);
+  expect(teslaLogoBox.height).toBeLessThanOrEqual(56);
+  const oracleLogoBox = await page.locator('.chapter .org-mark-oracle .org-logo').boundingBox();
+  expect(oracleLogoBox.height).toBeGreaterThanOrEqual(30);
+  expect(oracleLogoBox.height).toBeLessThanOrEqual(40);
 
   await expect(notes.first()).toHaveAttribute("open", "");
   await expect(page.getByText("The serving path is REST and event-driven Kafka")).toBeVisible();
@@ -212,20 +222,26 @@ test("sound toggle, tactile click handler, and mute persistence", async ({ page 
 
   await page.goto("/");
   const toggle = page.locator("[data-sound-toggle]");
-  await expect(toggle).toHaveText("Sound On");
-  await page.getByRole("link", { name: "Resume PDF" }).first().click();
+  await expect(toggle).toHaveAttribute("aria-label", "Mute click sound");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle.locator(".icon-sound-on")).toBeVisible();
+  await expect(toggle.locator(".icon-sound-off")).toBeHidden();
+  await page.locator(".hero-links").getByRole("link", { name: "Resume" }).click();
   await page.goto("/");
   await page.locator("details.tech-note summary").first().click();
   const starts = await page.evaluate(() => window.__audioStarts || 0);
   expect(starts).toBeGreaterThan(0);
 
   await toggle.click();
-  await expect(toggle).toHaveText("Muted");
+  await expect(toggle).toHaveAttribute("aria-label", "Unmute click sound");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(toggle.locator(".icon-sound-off")).toBeVisible();
+  await expect(toggle.locator(".icon-sound-on")).toBeHidden();
   const stored = await page.evaluate(() => window.localStorage.getItem("an-sound"));
   expect(stored).toBe("off");
 
   await page.reload();
-  await expect(page.locator("[data-sound-toggle]")).toHaveText("Muted");
+  await expect(page.locator("[data-sound-toggle]")).toHaveAttribute("aria-pressed", "false");
   expect(problems.pageErrors).toEqual([]);
   expect(problems.consoleErrors.filter((text) => !/googletagmanager|google-analytics|gtag|favicon/i.test(text))).toEqual([]);
 });
@@ -235,8 +251,17 @@ test("about page bios copy with confirmation", async ({ page, context }) => {
   await page.goto("/about/");
   await expect(page.locator('.org-mark[title="Standard Chartered"] img')).toHaveCount(1);
   await expect(page.locator('.org-mark[title="Tesla"] img')).toHaveCount(2);
-  const aboutLogoBox = await page.locator(".timeline .org-mark-lg .org-logo").first().boundingBox();
-  expect(aboutLogoBox.height).toBeGreaterThanOrEqual(32);
+  const aboutTeslaBox = await page.locator(".timeline .org-mark-tesla .org-logo").first().boundingBox();
+  expect(aboutTeslaBox.height).toBeGreaterThanOrEqual(48);
+  expect(aboutTeslaBox.height).toBeLessThanOrEqual(56);
+  const aboutOracleBox = await page.locator(".timeline .org-mark-oracle .org-logo").first().boundingBox();
+  expect(aboutOracleBox.height).toBeGreaterThanOrEqual(30);
+  expect(aboutOracleBox.height).toBeLessThanOrEqual(40);
+  await expect(page.locator('.timeline .org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.timeline .org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.timeline .org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.timeline .org-mark[title="Standard Chartered"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.timeline .org-mark[title="Manipal Institute of Technology"] .org-mark-label')).toHaveCount(1);
   await page.getByRole("button", { name: "Copy short bio" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   const shortClip = await page.evaluate(() => navigator.clipboard.readText());

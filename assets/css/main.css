@@ -94,7 +94,7 @@ button:focus-visible {
 .header-tools {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: flex-end;
   gap: 0.85rem 1.25rem;
   margin-left: auto;
@@ -138,6 +138,15 @@ button:focus-visible {
   padding: 0;
   cursor: pointer;
   font-family: inherit;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--ink);
 }
 
 .sound-toggle:hover,
@@ -211,8 +220,27 @@ summary:active,
 .hero-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem 1.3rem;
-  margin: 2rem 0 0;
+  align-items: center;
+  gap: 0.95rem 1.15rem;
+  margin: 1.7rem 0 0;
+}
+
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--ink);
+}
+
+.hero-links a svg,
+.sound-toggle svg {
+  display: block;
+}
+
+.sound-toggle svg[hidden] {
+  display: none;
 }
 
 .hero-portrait {
@@ -272,22 +300,9 @@ summary:active,
   font-size: 0.92rem;
 }
 
-.chapter-brand {
-  margin: 0 0 0.85rem;
-}
-
 .chapter-brand-secondary,
 .chapter-place-secondary {
   margin-top: -0.35rem;
-}
-
-.logo-lockup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.7rem;
-  padding: 1.15rem 0 1.35rem;
-  border-top: 1px solid var(--hairline);
 }
 
 .org-mark {
@@ -303,8 +318,7 @@ summary:active,
 .org-mark:hover,
 .chapter-place:hover .org-mark,
 .chapter-brand:hover .org-mark,
-.timeline-item:hover .org-mark,
-.logo-lockup .org-mark:hover {
+.timeline-item:hover .org-mark {
   color: var(--brass);
 }
 
@@ -333,41 +347,16 @@ summary:active,
 }
 
 .org-mark-lg .org-logo {
-  height: 44px;
+  height: 34px;
   width: auto;
   max-width: 100%;
 }
 
-.org-mark-lg.org-mark-tesla .org-logo,
-.org-mark-lg.org-mark-manipal .org-logo {
-  height: 64px;
-}
-
-.org-mark-lockup {
-  gap: 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.org-mark-lockup .org-logo {
-  height: 36px;
-  width: auto;
-  max-width: min(100%, 14rem);
-}
-
-.org-mark-lockup.org-mark-tesla .org-logo,
-.org-mark-lockup.org-mark-manipal .org-logo {
+.org-mark-lg.org-mark-tesla .org-logo {
   height: 52px;
 }
 
-.logo-lockup .org-mark {
-  max-width: 100%;
-}
-
 .chapter-brand,
-.logo-lockup,
 .org-mark {
   overflow: visible;
 }

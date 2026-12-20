@@ -25,7 +25,12 @@
     var button = document.querySelector("[data-sound-toggle]");
     if (!button) return;
     button.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-    button.textContent = soundEnabled ? "Sound On" : "Muted";
+    button.setAttribute("aria-label", soundEnabled ? "Mute click sound" : "Unmute click sound");
+    button.setAttribute("title", soundEnabled ? "Mute click sound" : "Unmute click sound");
+    var onIcon = button.querySelector(".icon-sound-on");
+    var offIcon = button.querySelector(".icon-sound-off");
+    if (onIcon) onIcon.toggleAttribute("hidden", !soundEnabled);
+    if (offIcon) offIcon.toggleAttribute("hidden", soundEnabled);
   }
 
   function ensureAudio() {

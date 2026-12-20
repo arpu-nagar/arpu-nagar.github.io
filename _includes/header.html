@@ -11,8 +11,16 @@
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ site.resume_path | relative_url }}">Resume</a>
       </nav>
-      <button class="sound-toggle" type="button" aria-pressed="true" data-sound-toggle>
-        Sound On
+      <button class="sound-toggle" type="button" aria-pressed="true" aria-label="Mute click sound" title="Mute click sound" data-sound-toggle>
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.2 9.4h3.1L11.6 6v12l-4.3-3.4H4.2z"/>
+          <path d="M15.1 9.3a3.5 3.5 0 0 1 0 5.4"/>
+          <path d="M17.6 7.2a6.4 6.4 0 0 1 0 9.6"/>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <path d="M4.2 9.4h3.1L11.6 6v12l-4.3-3.4H4.2z"/>
+          <path d="M16.2 9.4 20 13.2M20 9.4l-3.8 3.8"/>
+        </svg>
       </button>
     </div>
   </div>

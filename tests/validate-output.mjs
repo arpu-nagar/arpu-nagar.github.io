@@ -163,10 +163,11 @@ for (const needle of [
   "SOX-compliant AI data layer",
   "flame graphs",
   "Debezium",
-  "I interned at Tesla from August 2024 to January 2025",
-  "June 2025",
-  "January 2022 to July 2022",
-  "August 2022 to July 2023",
+  "I build and own the SKU configuration platform",
+  "I rebuilt a legacy Java servlet",
+  "Intern · Aug 2024 – Jan 2025",
+  "Engineer · Jun 2025 – Present",
+  "Intern · Jan 2022 – Jul 2022",
   "May 2021",
   "CoWIN APIs",
   "arXiv:2504.10821",
@@ -183,7 +184,8 @@ for (const needle of [
   'jobTitle": "Software Engineer"',
   "text/markdown",
   "/index.md",
-  "Sound On",
+  "data-sound-toggle",
+  "Mute click sound",
   'data-org="tesla"',
 ]) {
   if (needle === 'data-org="tesla"') continue;
@@ -204,6 +206,10 @@ if (home.includes("role=\"tablist\"") || home.includes("impact-strip") || home.i
   fail("homepage still contains the retired chart or card layout");
 }
 if (home.includes('class="wordmark"')) fail("homepage should not include the top-left wordmark");
+if (home.includes("logo-lockup")) fail("homepage still contains the logo strip");
+if (home.includes("Software Engineer · Tesla · Fremont")) fail("homepage still contains the hero kicker");
+if (home.includes("I interned at Tesla from August 2024")) fail("Tesla chapter still opens with internship framing");
+if (home.includes("At Oracle India I was a Software Developer Intern")) fail("Oracle chapter still opens with internship framing");
 
 const about = read("about/index.html");
 for (const needle of [

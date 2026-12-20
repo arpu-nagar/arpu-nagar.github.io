@@ -30,5 +30,5 @@
     width="{{ logo_w }}"
     height="{{ logo_h }}"
     decoding="async">
-  {% if include.label %}<span class="org-mark-label">{{ include.label }}</span>{% endif %}
+  {% if include.name == "manipal" and include.label %}<span class="org-mark-label">{{ include.label }}</span>{% endif %}
 </span>
