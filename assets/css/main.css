@@ -257,9 +257,94 @@ summary:active,
   object-fit: cover;
 }
 
-.chapters {
-  padding: clamp(2.4rem, 6vw, 4.2rem) 0 1rem;
+.chapters,
+.record-section {
+  padding: clamp(2.2rem, 5vw, 3.4rem) 0 0.4rem;
   border-top: 1px solid var(--hairline);
+}
+
+.section-head h2,
+.record-body h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.section-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 15.5rem) minmax(0, 1fr);
+  gap: 0.9rem 1.6rem;
+  align-items: start;
+  padding: 1.35rem 0 1.45rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.record-plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.record-section .record:first-of-type {
+  border-top: 0;
+}
+
+.record-mark {
+  padding-top: 0.2rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.record-kicker,
+.record-meta {
+  margin: 0;
+  color: var(--stone);
+  font-size: 0.78rem;
+}
+
+.record-body h3 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  line-height: 1.15;
+}
+
+.record-body h3 a {
+  text-decoration: none;
+}
+
+.record-meta {
+  margin-top: 0.35rem;
+}
+
+.record-body p {
+  margin: 0.7rem 0 0;
+  max-width: 42rem;
+  font-size: 1.04rem;
+  line-height: 1.68;
+}
+
+.record-body .record-kicker,
+.record-body .record-meta {
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.record .org-mark-lg .org-logo {
+  max-width: 100%;
+}
+
+.record .org-mark-manipal {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.record .org-mark-manipal .org-mark-label {
+  white-space: nowrap;
 }
 
 .chapter {
@@ -678,8 +763,13 @@ summary:active,
 }
 
 .timeline-item {
-  padding: 1.35rem 0;
+  padding: 0.2rem 0;
   border-top: 1px solid var(--hairline);
+}
+
+.timeline-item .record {
+  border-top: 0;
+  padding: 1.15rem 0 1.2rem;
 }
 
 .timeline-item h3 {
@@ -1051,9 +1141,10 @@ html.js .reveal.is-visible {
     order: -1;
   }
 
-  .chapter {
+  .chapter,
+  .record {
     grid-template-columns: 1fr;
-    gap: 1.1rem;
+    gap: 0.7rem;
   }
 
   .work-grid {

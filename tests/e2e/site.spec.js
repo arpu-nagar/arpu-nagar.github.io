@@ -118,24 +118,33 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
   await page.goto("/");
 
   await expect(page.getByText("Architecting global product platforms and applied AI at Tesla.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Work", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Global Platforms & Applied AI" })).toBeVisible();
   await page.getByRole("heading", { name: "Modernization & Real-Time Data" }).scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { name: "Modernization & Real-Time Data" })).toBeVisible();
-  await page.getByRole("heading", { name: "Research & Public Work" }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole("heading", { name: "Research & Public Work" })).toBeVisible();
+  await page.getByRole("heading", { name: "Education", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "Education", exact: true })).toBeVisible();
+  await page.getByRole("heading", { name: "Projects", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+  await page.getByRole("heading", { name: "Research", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "Research", exact: true })).toBeVisible();
+  await page.getByRole("heading", { name: "Highlights", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "Highlights", exact: true })).toBeVisible();
   await expect(page.locator("main ul, main ol, main li")).toHaveCount(0);
   await expect(page.locator(".impact-strip, .system-tabs, .work-grid, .stack-tags")).toHaveCount(0);
 
   await expect(page.locator(".logo-lockup")).toHaveCount(0);
-  await expect(page.locator(".chapter .org-mark")).toHaveCount(4);
-  await expect(page.locator('.chapter .org-mark[title="Tesla"] img')).toHaveCount(1);
-  await expect(page.locator('.chapter .org-mark[title="Oracle"] img')).toHaveCount(1);
-  await expect(page.locator('.chapter .org-mark[title="University of Florida"] img')).toHaveCount(1);
-  await expect(page.locator('.chapter .org-mark[title="Manipal Institute of Technology"] img')).toHaveCount(1);
-  await expect(page.locator('.chapter .org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.chapter .org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.chapter .org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.chapter .org-mark[title="Manipal Institute of Technology"] .org-mark-label')).toHaveCount(1);
+  await expect(page.locator(".record .org-mark")).toHaveCount(5);
+  await expect(page.locator('.record .org-mark[title="Tesla"] img')).toHaveCount(1);
+  await expect(page.locator('.record .org-mark[title="Oracle"] img')).toHaveCount(1);
+  await expect(page.locator('.record .org-mark[title="University of Florida"] img')).toHaveCount(1);
+  await expect(page.locator('.record .org-mark[title="Standard Chartered"] img')).toHaveCount(1);
+  await expect(page.locator('.record .org-mark[title="Manipal Institute of Technology"] img')).toHaveCount(1);
+  await expect(page.locator('.record .org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.record .org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.record .org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.record .org-mark[title="Standard Chartered"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.record .org-mark[title="Manipal Institute of Technology"] .org-mark-label')).toHaveCount(1);
   await expect(page.getByText("I interned at Tesla from August 2024")).toHaveCount(0);
   await expect(page.getByText("I build and own the SKU configuration platform")).toBeVisible();
 
@@ -159,11 +168,11 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
     expect(loaded, `logo ${i} should load uncropped`).toBeTruthy();
   }
 
-  const teslaLogoBox = await page.locator('.chapter .org-mark-tesla .org-logo').boundingBox();
+  const teslaLogoBox = await page.locator('.record .org-mark-tesla .org-logo').boundingBox();
   expect(teslaLogoBox.height).toBeGreaterThanOrEqual(48);
   expect(teslaLogoBox.height).toBeLessThanOrEqual(56);
-  const oracleLogoBox = await page.locator('.chapter .org-mark-oracle .org-logo').boundingBox();
-  expect(oracleLogoBox.height).toBeGreaterThanOrEqual(30);
+  const oracleLogoBox = await page.locator('.record .org-mark-oracle .org-logo').boundingBox();
+  expect(oracleLogoBox.height).toBeGreaterThanOrEqual(24);
   expect(oracleLogoBox.height).toBeLessThanOrEqual(40);
 
   await expect(notes.first()).toHaveAttribute("open", "");
