@@ -18,6 +18,20 @@ async function collectProblems(page) {
   return { consoleErrors, pageErrors };
 }
 
+async function revealPrimaryNav(page) {
+  const toggle = page.locator("[data-menu-toggle]");
+  if (await toggle.isVisible()) {
+    if ((await toggle.getAttribute("aria-expanded")) !== "true") {
+      await toggle.click();
+    }
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
+}
+
+function primaryNav(page) {
+  return page.getByRole("navigation", { name: "Primary" });
+}
+
 for (const entry of pages) {
   test(`${entry.name} renders without errors or overflow`, async ({ page }) => {
     const problems = await collectProblems(page);
@@ -74,11 +88,13 @@ test("homepage navigation, resume, and portrait", async ({ page, request }) => {
   await expect(portrait).toHaveAttribute("fetchpriority", "high");
   await expect(portrait).toHaveAttribute("alt", "Portrait of Arpan Nagar");
 
-  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Writing" }).click();
+  await revealPrimaryNav(page);
+  await primaryNav(page).getByRole("link", { name: "Writing" }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
   await expect(page.getByRole("heading", { level: 1, name: "Writing" })).toBeVisible();
 
-  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }).click();
+  await revealPrimaryNav(page);
+  await primaryNav(page).getByRole("link", { name: "About" }).click();
   await expect(page).toHaveURL(/\/about\/$/);
   await expect(page.getByRole("heading", { level: 1, name: "A quieter record of the work" })).toBeVisible();
 
@@ -100,9 +116,10 @@ test("brand and primary navigation are present on every page", async ({ page }) 
     await page.goto(path);
     await expect(page.locator(".brand")).toBeVisible();
     await expect(page.locator(".brand-name")).toHaveText("Arpan Nagar");
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Education" })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" })).toBeVisible();
+    await revealPrimaryNav(page);
+    await expect(primaryNav(page).getByRole("link", { name: "Work" })).toBeVisible();
+    await expect(primaryNav(page).getByRole("link", { name: "Education" })).toBeVisible();
+    await expect(primaryNav(page).getByRole("link", { name: "About" })).toBeVisible();
   }
 });
 
@@ -293,4 +310,114 @@ test("writing images below the fold are lazy", async ({ page }) => {
   for (let i = 0; i < count; i += 1) {
     await expect(images.nth(i)).toHaveAttribute("loading", "lazy");
   }
+});
+
+test("desktop header stays a single 64px bar with inline navigation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "desktop header check");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const header = page.locator(".site-header");
+  const headerBox = await header.boundingBox();
+  expect(headerBox.height).toBeGreaterThanOrEqual(64);
+  expect(headerBox.height).toBeLessThanOrEqual(66);
+
+  await expect(page.locator(".brand-mark")).toBeVisible();
+  await expect(page.locator(".brand-name")).toHaveText("Arpan Nagar");
+  await expect(page.locator("[data-menu-toggle]")).toBeHidden();
+  await expect(page.locator("#mobile-nav")).toBeHidden();
+  await expect(page.locator(".nav-divider")).toBeVisible();
+  await expect(page.locator("[data-sound-toggle]")).toBeVisible();
+
+  for (const name of ["Work", "Education", "Projects", "Research", "Writing", "About"]) {
+    await expect(page.locator(".site-nav").getByRole("link", { name })).toBeVisible();
+  }
+
+  const navTops = await page.locator(".site-nav a").evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
+  expect(new Set(navTops).size).toBe(1);
+});
+
+test("mobile header is a single row and the menu drawer toggles cleanly", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "mobile header check");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const header = page.locator(".site-header");
+  const headerInner = page.locator(".header-inner");
+  const toggle = page.locator("[data-menu-toggle]");
+  const drawer = page.locator("#mobile-nav");
+
+  const closedHeader = await header.boundingBox();
+  const closedInner = await headerInner.boundingBox();
+  expect(closedHeader.height).toBeLessThanOrEqual(70);
+  expect(closedInner.height).toBeLessThanOrEqual(70);
+
+  await expect(page.locator(".brand-mark")).toBeVisible();
+  await expect(page.locator(".brand-name")).toHaveText("Arpan Nagar");
+  await expect(page.locator("[data-sound-toggle]")).toBeVisible();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAttribute("aria-controls", "mobile-nav");
+  await expect(drawer).toBeHidden();
+  await expect(page.locator(".site-nav")).toBeHidden();
+
+  const wrappedNavRows = await page.locator(".site-header .site-nav a").evaluateAll((links) => {
+    return links.filter((link) => {
+      const style = window.getComputedStyle(link);
+      return style.display !== "none" && style.visibility !== "hidden" && link.getClientRects().length > 0;
+    }).length;
+  });
+  expect(wrappedNavRows).toBe(0);
+
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
+
+  const portrait = page.locator(".hero-portrait");
+  const portraitBox = await portrait.boundingBox();
+  expect(portraitBox.y - (closedHeader.y + closedHeader.height)).toBeGreaterThanOrEqual(27);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(drawer).toBeVisible();
+
+  const labels = ["Work", "Education", "Projects", "Research", "Writing", "About"];
+  for (const name of labels) {
+    const link = drawer.getByRole("link", { name });
+    await expect(link).toBeVisible();
+    await expect(link).toBeEnabled();
+    const box = await link.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(drawer).toBeHidden();
+
+  await toggle.click();
+  await drawer.getByRole("link", { name: "Work" }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(drawer).toBeHidden();
+  const workHeading = page.getByRole("heading", { name: "Work", exact: true });
+  await expect(workHeading).toBeVisible();
+  const workBox = await workHeading.boundingBox();
+  const headerAfterNav = await header.boundingBox();
+  expect(workBox.y).toBeGreaterThanOrEqual(headerAfterNav.y + headerAfterNav.height);
+
+  await toggle.click();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(drawer).toBeHidden();
+
+  await toggle.click();
+  await page.locator(".hero-portrait").click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(drawer).toBeHidden();
+
+  await toggle.click();
+  await drawer.getByRole("link", { name: "Writing" }).click();
+  await expect(page).toHaveURL(/\/blog\/$/);
 });
