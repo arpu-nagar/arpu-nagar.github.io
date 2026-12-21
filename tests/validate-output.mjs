@@ -204,14 +204,18 @@ if (!home.includes("/assets/logos/oracle.svg") || !home.includes("/assets/logos/
 if (!home.includes("/assets/logos/tech/go.svg") || !home.includes("/assets/logos/tech/aws.svg")) {
   fail("homepage missing full-color tech logos");
 }
-if (!home.includes("org-mark") || !home.includes("tech-item")) fail("homepage missing logo marks");
+if (!home.includes("org-mark") || !home.includes("badge")) fail("homepage missing logo marks");
 if (/<ul[\s>]|<li[\s>]/.test(home)) fail("homepage still contains bullet lists");
 if (home.includes("role=\"tablist\"") || home.includes("impact-strip") || home.includes("work-grid")) {
   fail("homepage still contains the retired chart or card layout");
 }
-if (home.includes('class="wordmark"')) fail("homepage should not include the top-left wordmark");
+if (!home.includes('class="brand wordmark"')) fail("homepage missing the brand mark");
+if (home.includes("Cormorant") || home.includes("F8F5F0") || home.includes("f8f5f0")) {
+  fail("homepage still references the retired editorial palette or serif");
+}
 if (home.includes("logo-lockup")) fail("homepage still contains the logo strip");
 if (home.includes("Software Engineer · Tesla · Fremont")) fail("homepage still contains the hero kicker");
+if (home.includes("I own the SKU configuration platform")) fail("homepage still contains the extra hero intro");
 if (home.includes("I interned at Tesla from August 2024")) fail("Tesla chapter still opens with internship framing");
 if (home.includes("At Oracle India I was a Software Developer Intern")) fail("Oracle chapter still opens with internship framing");
 
@@ -230,13 +234,13 @@ for (const needle of [
   "Aug 2022 – Jul 2023",
   "arpu.nagar@gmail.com",
   "/about.md",
-  'class="wordmark"',
+  "wordmark",
 ]) {
   if (!about.includes(needle)) fail(`about page missing: ${needle}`);
 }
 
 const blog = read("blog/index.html");
-if (!blog.includes('class="wordmark"')) fail("writing index missing home wordmark");
+if (!blog.includes("wordmark")) fail("writing index missing home wordmark");
 
 const post = read("blog/2024/three-body-problem/index.html");
 if (!post.includes("BlogPosting") && !post.includes("Article")) {

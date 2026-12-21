@@ -95,22 +95,15 @@ test("homepage navigation, resume, and portrait", async ({ page, request }) => {
   expect(body.subarray(0, 4).toString()).toBe("%PDF");
 });
 
-test("homepage omits the wordmark and other pages keep it", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator(".wordmark")).toHaveCount(0);
-  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" })).toBeVisible();
-
-  await page.goto("/blog/");
-  await expect(page.locator(".wordmark")).toBeVisible();
-  await expect(page.locator(".wordmark")).toHaveText("Arpan Nagar");
-
-  await page.goto("/about/");
-  await expect(page.locator(".wordmark")).toBeVisible();
-
-  await page.goto("/blog/2024/three-body-problem/");
-  await expect(page.locator(".wordmark")).toBeVisible();
+test("brand and primary navigation are present on every page", async ({ page }) => {
+  for (const path of ["/", "/blog/", "/about/", "/blog/2024/three-body-problem/"]) {
+    await page.goto(path);
+    await expect(page.locator(".brand")).toBeVisible();
+    await expect(page.locator(".brand-name")).toHaveText("Arpan Nagar");
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Education" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" })).toBeVisible();
+  }
 });
 
 test("homepage chapters are editorial prose with technical notes and logos", async ({ page }) => {
@@ -134,17 +127,19 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
   await expect(page.locator(".impact-strip, .system-tabs, .work-grid, .stack-tags")).toHaveCount(0);
 
   await expect(page.locator(".logo-lockup")).toHaveCount(0);
-  await expect(page.locator(".record .org-mark")).toHaveCount(5);
-  await expect(page.locator('.record .org-mark[title="Tesla"] img')).toHaveCount(1);
-  await expect(page.locator('.record .org-mark[title="Oracle"] img')).toHaveCount(1);
-  await expect(page.locator('.record .org-mark[title="University of Florida"] img')).toHaveCount(1);
-  await expect(page.locator('.record .org-mark[title="Standard Chartered"] img')).toHaveCount(1);
-  await expect(page.locator('.record .org-mark[title="Manipal Institute of Technology"] img')).toHaveCount(1);
-  await expect(page.locator('.record .org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.record .org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.record .org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.record .org-mark[title="Standard Chartered"] .org-mark-label')).toHaveCount(0);
-  await expect(page.locator('.record .org-mark[title="Manipal Institute of Technology"] .org-mark-label')).toHaveCount(1);
+  await expect(page.locator(".job .org-mark, .edu-card .org-mark")).toHaveCount(5);
+  await expect(page.locator('.org-mark[title="Tesla"] img')).toHaveCount(1);
+  await expect(page.locator('.org-mark[title="Oracle"] img')).toHaveCount(1);
+  await expect(page.locator('.org-mark[title="University of Florida"] img')).toHaveCount(1);
+  await expect(page.locator('.org-mark[title="Standard Chartered"] img')).toHaveCount(1);
+  await expect(page.locator('.org-mark[title="Manipal Institute of Technology"] img')).toHaveCount(1);
+  await expect(page.locator('.org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.org-mark[title="Standard Chartered"] .org-mark-label')).toHaveCount(0);
+  await expect(page.locator('.org-mark[title="Manipal Institute of Technology"] .org-mark-label')).toHaveCount(1);
+  await expect(page.locator(".hero .eyebrow, .status-pill")).toHaveCount(0);
+  await expect(page.getByText("I own the SKU configuration platform")).toHaveCount(0);
   await expect(page.getByText("I interned at Tesla from August 2024")).toHaveCount(0);
   await expect(page.getByText("I build and own the SKU configuration platform")).toBeVisible();
 
@@ -168,28 +163,25 @@ test("homepage chapters are editorial prose with technical notes and logos", asy
     expect(loaded, `logo ${i} should load uncropped`).toBeTruthy();
   }
 
-  const teslaLogoBox = await page.locator('.record .org-mark-tesla .org-logo').boundingBox();
-  expect(teslaLogoBox.height).toBeGreaterThanOrEqual(48);
-  expect(teslaLogoBox.height).toBeLessThanOrEqual(56);
-  const oracleLogoBox = await page.locator('.record .org-mark-oracle .org-logo').boundingBox();
-  expect(oracleLogoBox.height).toBeGreaterThanOrEqual(24);
-  expect(oracleLogoBox.height).toBeLessThanOrEqual(40);
+  const teslaLogoBox = await page.locator('.job .org-mark-tesla .org-logo').boundingBox();
+  expect(teslaLogoBox.height).toBeGreaterThanOrEqual(78);
+  expect(teslaLogoBox.height).toBeLessThanOrEqual(90);
+  const oracleLogoBox = await page.locator('.job .org-mark-oracle .org-logo').boundingBox();
+  expect(oracleLogoBox.width).toBeGreaterThanOrEqual(150);
+  expect(oracleLogoBox.width).toBeLessThanOrEqual(180);
+
+  await expect(page.locator("#work .stack").first().locator(".badge")).toHaveCount(9);
+  await expect(page.locator("#work .stack").first().getByText("Go", { exact: true })).toBeVisible();
+  const techLogoBox = await page.locator("#work .stack .tech-logo").first().boundingBox();
+  expect(techLogoBox.height).toBeGreaterThanOrEqual(16);
+  expect(techLogoBox.height).toBeLessThanOrEqual(20);
 
   await expect(notes.first()).toHaveAttribute("open", "");
   await expect(page.getByText("The serving path is REST and event-driven Kafka")).toBeVisible();
-  await expect(notes.first().locator(".tech-item")).toHaveCount(9);
-  await expect(notes.first().getByText("Go", { exact: true })).toBeVisible();
-  await expect(notes.first().locator(".tech-item img")).toHaveCount(9);
-  const techLogoBox = await notes.first().locator(".tech-item .tech-logo").first().boundingBox();
-  expect(techLogoBox.height).toBeGreaterThanOrEqual(20);
-  await notes.nth(1).locator("summary").click();
-  await expect(notes.nth(1).getByText("Java", { exact: true })).toBeVisible();
-  await expect(notes.nth(1).getByText("Spring Boot", { exact: true })).toBeVisible();
-
-  await expect(notes.nth(1).getByText("Python", { exact: true })).toBeVisible();
-  await notes.nth(2).locator("summary").click();
-  await expect(notes.nth(2).getByText("PyTorch", { exact: true })).toBeVisible();
-  await expect(notes.nth(2).getByText("React Native", { exact: true })).toBeVisible();
+  await expect(page.locator("#oracle").getByText("Java", { exact: true })).toBeVisible();
+  await expect(page.locator("#oracle").getByText("Spring Boot", { exact: true })).toBeVisible();
+  await expect(page.locator("#research").getByText("PyTorch", { exact: true })).toBeVisible();
+  await expect(page.locator("#research").getByText("React Native", { exact: true })).toBeVisible();
 
   await expect(page.getByText("4.0")).toHaveCount(0);
   await expect(page.getByText("10,000+")).toHaveCount(0);
@@ -261,11 +253,11 @@ test("about page bios copy with confirmation", async ({ page, context }) => {
   await expect(page.locator('.org-mark[title="Standard Chartered"] img')).toHaveCount(1);
   await expect(page.locator('.org-mark[title="Tesla"] img')).toHaveCount(2);
   const aboutTeslaBox = await page.locator(".timeline .org-mark-tesla .org-logo").first().boundingBox();
-  expect(aboutTeslaBox.height).toBeGreaterThanOrEqual(48);
-  expect(aboutTeslaBox.height).toBeLessThanOrEqual(56);
+  expect(aboutTeslaBox.height).toBeGreaterThanOrEqual(78);
+  expect(aboutTeslaBox.height).toBeLessThanOrEqual(90);
   const aboutOracleBox = await page.locator(".timeline .org-mark-oracle .org-logo").first().boundingBox();
-  expect(aboutOracleBox.height).toBeGreaterThanOrEqual(30);
-  expect(aboutOracleBox.height).toBeLessThanOrEqual(40);
+  expect(aboutOracleBox.width).toBeGreaterThanOrEqual(150);
+  expect(aboutOracleBox.width).toBeLessThanOrEqual(180);
   await expect(page.locator('.timeline .org-mark[title="Tesla"] .org-mark-label')).toHaveCount(0);
   await expect(page.locator('.timeline .org-mark[title="Oracle"] .org-mark-label')).toHaveCount(0);
   await expect(page.locator('.timeline .org-mark[title="University of Florida"] .org-mark-label')).toHaveCount(0);
