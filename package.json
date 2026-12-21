@@ -4,8 +4,9 @@
   "scripts": {
     "build": "bundle exec jekyll build",
     "test:output": "node tests/validate-output.mjs",
+    "test:links": "node tests/check-links.mjs",
     "test:e2e": "playwright test",
-    "test": "npm run test:output && npm run test:e2e"
+    "test": "npm run test:output && npm run test:links && npm run test:e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1"

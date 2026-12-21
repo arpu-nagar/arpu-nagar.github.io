@@ -2,7 +2,7 @@
 
 Personal website for [Arpan Nagar](https://www.arpannagar.tech/).
 
-The site is a static Jekyll build: semantic HTML, a warm ivory editorial design, and writing published from `_posts`.
+The site is a static Jekyll build: semantic HTML, a crisp white technical design, and writing published from `_posts`.
 
 ## Local development
 
