@@ -26,6 +26,21 @@
           <path d="M16.2 9.4 20 13.2M20 9.4l-3.8 3.8"/>
         </svg>
       </button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu-toggle>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Primary" hidden>
+    <a href="{{ '/' | relative_url }}#work">Work</a>
+    <a href="{{ '/' | relative_url }}#education">Education</a>
+    <a href="{{ '/' | relative_url }}#projects">Projects</a>
+    <a href="{{ '/' | relative_url }}#research">Research</a>
+    <a href="{{ '/blog/' | relative_url }}">Writing</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+  </nav>
 </header>
