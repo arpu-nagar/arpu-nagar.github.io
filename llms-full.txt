@@ -3,16 +3,19 @@
 > Software Engineer at Tesla. This document expands the summary in https://www.arpannagar.tech/llms.txt with the same facts, written for retrieval and citation.
 
 Canonical homepage: https://www.arpannagar.tech/
+About: https://www.arpannagar.tech/about/
+Markdown mirrors: https://www.arpannagar.tech/index.md and https://www.arpannagar.tech/about.md
 
 ## Who he is
 
-Arpan Nagar is a Software Engineer at Tesla. He holds an MS in Computer Science from the University of Florida (GPA 4.0/4.0, May 2025) and a BTech in Computer Science from Manipal Institute of Technology (July 2022). He lives in Fremont, California.
+Arpan Nagar is a Software Engineer at Tesla. He holds an MS in Computer Science from the University of Florida (May 2025) and a BTech in Computer Science from Manipal Institute of Technology (2022). He lives in Fremont, California.
 
-Public contact: arpannagar@ufl.edu, https://github.com/arpu-nagar, and https://www.linkedin.com/in/arpan-nagar-231815152. Resume PDF: https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf
+Public contact: arpu.nagar@gmail.com, https://github.com/arpu-nagar, and https://www.linkedin.com/in/arpan-nagar-231815152. Resume PDF: https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf
 
 ## Tesla
 
-Dates: August 2024 – present. Title: Software Engineer.
+Software Engineer Intern: August 2024 – January 2025.
+Software Engineer: June 2025 – Present.
 
 Arpan built and owns the SKU configuration platform that defines products — Vehicles, Optimus, Robotaxi, and Megapack — across factory-driven manufacturing systems and business-driven marketing systems. Those systems align with pricing, incentives, fees, and digital products for 60 markets and 10 factories.
 
@@ -26,9 +29,11 @@ He powered go-to-market launches for new products and model refreshes by automat
 
 He founded a mandatory automated testing standard covering unit tests, end-to-end test scripts, and Playwright UI tests, validating critical user workflows and improving release confidence.
 
-## Oracle
+## Oracle India
 
-Dates: January 2022 – August 2023. Title: Associate Software Developer. Location: Bangalore, India.
+Software Developer Intern: January 2022 – July 2022.
+Associate Software Developer: August 2022 – July 2023.
+Location: Bangalore, India.
 
 He remodeled a legacy Java servlet application into a web-optimized Oracle JET and Spring Boot application written in TypeScript and Java, reducing application load time by over 75%.
 
@@ -36,17 +41,23 @@ He implemented a Python multiprocessing logging handler to send system logs to K
 
 He designed a logging-based change-data-capture stream for Oracle Database with Kafka, Docker, and Debezium, eliminating 10+ hourly database query jobs with a near real-time system.
 
-## getmyvaccine.in
+## Standard Chartered GBS
 
-Vaccine Notifier, also known as getmyvaccine.in, used React, Redux, TypeScript, Node.js, MongoDB, and AWS. Cron jobs, CoWin APIs, and AWS SES notified users of vaccine availability in India. Production used AWS EC2 and Nginx. The website recorded over 10,000 registrations.
+Summer Analyst Intern: May 2021 – July 2021.
+
+## Vaccine Notifier
+
+Built and launched in May 2021 on India’s CoWIN APIs. The notifier used React, Redux, TypeScript, Node.js, MongoDB, and AWS. Cron jobs, CoWIN APIs, and AWS SES notified users of vaccine availability in India. Production used AWS EC2 and Nginx.
 
 ## Research and projects
 
-University of Florida research, December 2023 – May 2025: applications of generated quad meshes in Variational Autoencoders and Diffusion Models (DDPM) for efficient compression of plasma-field data, emphasizing critical quantities of interest.
+University of Florida / ORNL research: applications of generated quad meshes in Variational Autoencoders and Diffusion Models (DDPM) for efficient compression of plasma-field data, emphasizing critical quantities of interest.
 
-ENACT: a privacy-first, cross-platform mobile app for the University of Florida’s Anita Zucker Center, delivering real-time, GPS-triggered communication strategies to parents across locations such as parks, libraries, and grocery stores.
+Talk Around Town, also known as ENACT: a privacy-first, cross-platform mobile app for the University of Florida’s Anita Zucker Center, delivering real-time, GPS-triggered communication strategies to parents across locations such as parks, libraries, and grocery stores. Public repositories: https://github.com/arpu-nagar/talk-around-town-native and https://github.com/arpu-nagar/talk-around-town-backend
 
-Progressive Rock Classifier: fine-tuned an Audio Spectrogram Transformer and worked on attention and CNN methods to classify progressive rock music. Stack: PyTorch, CUDA, signal processing, Hugging Face.
+First-author preprint: Progressive Rock Music Classification, arXiv:2504.10821, April 2025. Fine-tuned an Audio Spectrogram Transformer and reported 85.87% song-level accuracy. https://arxiv.org/abs/2504.10821
+
+First-author manuscript: Artificial Intelligence and the Nature of Consciousness, PhilArchive NAGAIA-4, June 2025, 1,739 downloads. https://philarchive.org/rec/NAGAIA-4
 
 ## Awards
 
@@ -73,6 +84,9 @@ Infrastructure and observability: AWS, GCP, Docker, Kubernetes, Nginx, CI/CD, Pl
 ## Canonical links
 
 - Home: https://www.arpannagar.tech/
+- About: https://www.arpannagar.tech/about/
+- Homepage Markdown: https://www.arpannagar.tech/index.md
+- About Markdown: https://www.arpannagar.tech/about.md
 - Resume: https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf
 - llms.txt: https://www.arpannagar.tech/llms.txt
 - Sitemap: https://www.arpannagar.tech/sitemap.xml

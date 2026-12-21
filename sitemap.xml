@@ -4,6 +4,9 @@
     <loc>https://www.arpannagar.tech/</loc>
   </url>
   <url>
+    <loc>https://www.arpannagar.tech/about/</loc>
+  </url>
+  <url>
     <loc>https://www.arpannagar.tech/blog/</loc>
   </url>
   
@@ -18,9 +21,18 @@
   </url>
   
   <url>
+    <loc>https://www.arpannagar.tech/index.md</loc>
+  </url>
+  <url>
+    <loc>https://www.arpannagar.tech/about.md</loc>
+  </url>
+  <url>
     <loc>https://www.arpannagar.tech/assets/Arpan_Nagar_Resume.pdf</loc>
   </url>
   <url>
     <loc>https://www.arpannagar.tech/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://www.arpannagar.tech/llms-full.txt</loc>
   </url>
 </urlset>
